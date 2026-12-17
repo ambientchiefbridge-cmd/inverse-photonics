@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.deps/
+.venv/
+.ruff_cache/
+.pytest_cache/
+.cache/
+scratch/
+tmp/
+*.log
+*.zip
+*.pkl
+*.tmp
+*.npy
+*.chk
+.DS_Store

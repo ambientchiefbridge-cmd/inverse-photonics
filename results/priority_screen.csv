@@ -1,0 +1,380 @@
+index,query,rank,year,identifier,title
+crossref,1,1,2009,https://doi.org/10.1017/cbo9780511691881.005,Aperiodic dielectric design
+crossref,1,2,2026,https://doi.org/10.1364/optcon.584572,Dual-band reflection from single-stack multilayer systems: a case study for the extreme ultraviolet and beyond
+crossref,1,3,2019,https://doi.org/10.1364/oe.27.005217,Dual band and tunable perfect absorber based on dual gratings-coupled graphene-dielectric multilayer structures
+crossref,1,4,2024,https://doi.org/10.2139/ssrn.4715080,Transparent Dielectric/Metal/Dielectric Multilayer Microstrip Patch Antennas for X and Ku-Band
+crossref,1,5,1992,https://doi.org/10.1364/oic.1992.omb4,Multilayer dielectric mirrors with minimal dispersion of differential phase shift upon reflection
+crossref,1,6,1995,https://doi.org/10.1364/oic.1995.thc12,All-dielectric High-efficiency Reflection Gratings Made with Multilayer Thin-film Coatings
+crossref,1,7,2026,https://doi.org/10.18127/j03209601-202604-04,Dual-band omnidirectional multilayer antenna
+crossref,1,8,2009,https://doi.org/10.1007/s00339-009-5400-2,Aperiodic multilayer mirrors for efficient broadband reflection in the extreme ultraviolet
+crossref,1,9,2010,https://doi.org/10.23919/eumc.2010.5616706,Multilayer dual-mode dual-band filter using square loop resonators
+crossref,1,10,2018,https://doi.org/10.15372/aoo20180802,Changes in the multilayer dielectric coating reflection coefficient change under variations in the medium humidity
+crossref,1,11,2006,https://doi.org/10.1134/s0030400x06090219,Omnidirectional complete reflection from multilayer dielectric structures
+crossref,1,12,2021,https://doi.org/10.2139/ssrn.3969963,Dual Band Hexagonal Dielectric Resonator Antenna For C and X- Band Applications
+crossref,1,13,2001,https://doi.org/10.1364/oic.2001.tub4,Integral multiple layers dual-band reflection coatings
+crossref,1,14,2023,https://doi.org/10.1109/iws58240.2023.10222452,Dual-Band Dual-Mode Compact Multilayer Quasi-Elliptical SIW Filter
+crossref,1,15,1984,https://doi.org/10.1364/oic.1984.tuc6,Ultraviolet Dielectric Multilayer coatings With Extended High Reflectance Band
+crossref,1,16,2011,https://doi.org/10.1109/mms.2011.6068523,Dual-band bandpass filters based on multilayer ring resonators
+crossref,1,17,2024,https://doi.org/10.1016/j.optcom.2024.130620,Transparent dielectric/metal/dielectric multilayer microstrip patch antennas for X and Ku-band
+crossref,1,18,2001,https://doi.org/10.1134/1.1410219,Reflection of atto-and femtosecond X-ray pulses from aperiodic multilayer mirror
+crossref,1,19,1971,https://doi.org/10.1364/ao.10.000311,Suppression of Reflection Peaks in Passbands of Multilayer Dielectric Filters
+crossref,1,20,2024,https://doi.org/10.1016/j.ijheatmasstransfer.2024.125303,Machine learning-based design optimization of aperiodic multilayer coatings for enhanced solar reflection
+crossref,1,21,2026,https://doi.org/10.2139/ssrn.6759878,Design of Dielectric Waveguide Tri-Band Diplexer with Single-Band and Dual-Band Channels
+crossref,1,22,2023,https://doi.org/10.1016/j.aeue.2022.154462,Miniaturized dual-band dielectric waveguide filter and dual-band filtering dielectric waveguide phase shifter
+crossref,1,23,2021,https://doi.org/10.46620/21-0039,Dual-Band FET-Based Reflection Amplifier for Backscatter Modulator Performance Enhancement
+crossref,1,24,1959,https://doi.org/10.1071/ph590296,Note on Band Transmission in Multilayer Dielectric Filters
+crossref,1,25,2026,https://doi.org/10.1364/ome.589943,Design and fabrication of a non-periodic multilayer structure for dual-band reflection at 17.1 nm and 19.5 nm
+crossref,2,1,1988,https://doi.org/10.1364/oic.1988.pdp5,Searching for Super-Reflectance from a High Tc Superconductor Mirror Coating
+crossref,2,2,1999,https://doi.org/10.1117/12.2302027,Wavelength scanning fiber optic sensing with two optimized Fabry-Perot  interferometers
+crossref,2,3,1988,https://doi.org/10.1364/oic.1988.fa10,General Synthesis with Layers of Equal Optical Thickness
+crossref,2,4,2023,https://doi.org/10.1364/opticaopen.23271479.v1,"Wavelength-stepping algorithm for testing thickness, front and back surfaces of optical plates with high signal-to-noise ratio"
+crossref,2,5,2023,https://doi.org/10.1364/opticaopen.23271479,"Wavelength-stepping algorithm for testing thickness, front and back surfaces of optical plates with high signal-to-noise ratio"
+crossref,2,6,1988,https://doi.org/10.1007/978-3-642-74088-6_50,Development of a High Reflectance Coating at 266 nm
+crossref,2,7,2010,https://doi.org/10.2174/157341210793292419,Pellet Coating Thickness Determination by Near-Infrared Reflectance Spectroscopy: Comparison of Two Reference Methods
+crossref,2,8,2024,https://doi.org/10.1007/s11085-024-10222-5,Development of Equal Proportional YSZ + Al2O3 Thermal Barrier Coating and Effect of Coating Thickness on the Corrosion Behaviour on Cast Iron Substrate
+crossref,2,9,1990,https://doi.org/10.1117/12.34873,Measurement of coating thickness by two-wavelength phase-shift method
+crossref,2,10,2009,https://doi.org/10.1016/j.jnoncrysol.2008.11.040,"Optical reflectance and transmittance of a multilayer coating affected by refractive-index inhomogeneity, interface roughness, and thickness wedge"
+crossref,2,11,2002,https://doi.org/10.1002/sia.1382,Optical characterization of thin films non‐uniform in thickness by a multiple‐wavelength reflectance method
+crossref,2,12,2023,https://doi.org/10.1364/ofs.2023.th6.83,Real-Time Vibration Measurement with Low Reflectance Fiber Bragg Grating Arrays Using High-Speed Wavelength-Swept Laser
+crossref,2,13,2010,https://doi.org/10.1364/oic.2010.the4,Optical Constant and Thickness Measurements through Multi-wavelength Interferometry
+crossref,2,14,1998,https://doi.org/10.1007/s10043-998-0017-9,Technique to Estimate the Reflectance of a High-Reflectance Dielectric Multilayer Coating Mirror Using Incident Beam Angular Dependence of Its Transmittance
+crossref,2,15,2017,https://doi.org/10.1109/ecoc.2017.8346166,Zero-Dispersion Wavelength Optimized Single-Mode Multi-Core Fiber for High-Speed Gigabit Ethernet
+crossref,2,16,2013,https://doi.org/10.1364/oic.2013.fa.9,Dual wavelength mirror with high laser induced damage threshold under simultaneous irradiation of two wavelength
+crossref,2,17,1996,https://doi.org/10.1117/1.600611,Equal-thickness-fringe multiple reflection interferometer for ultra-high-speed interference recording
+crossref,2,18,2013,https://doi.org/10.1364/ao.52.004590,Analytical estimations for the reference wavelength reflectance and width of high reflection zone of two-material periodic multilayers
+crossref,2,19,2022,https://doi.org/10.1364/oic.2022.me.6,Reducing EUV coating thickness errors by a factor of two using statistical inference and machine learning
+crossref,2,20,1995,https://doi.org/10.1364/oic.1995.tuc3,Optical Thin Film Coating With Continuous Reoptimization of Layer Thickness
+crossref,2,21,2018,https://doi.org/10.1364/jot.85.000182,Determination of the layer included in an interference coating that maximally influences correspondence of the spectral reflectance curve of the fabricated coating to the synthesized coating reflectance
+crossref,2,22,2007,https://doi.org/10.1016/j.optcom.2006.10.042,Experimental determination of optical constants in the vacuum ultra violet wavelength region between 80 and 140nm: A reflectance versus thickness method and its application to ZnSe
+crossref,2,23,1992,https://doi.org/10.1364/oic.1992.othe1,Nonlinear Optical Coating Indices and Thickness Measured by Spectroscopic Ellipsometry
+crossref,2,24,1984,https://doi.org/10.1364/ofc.1984.wf1,High-speed coating and coating materials for optical fibers
+crossref,2,25,1989,https://doi.org/10.1117/12.950354,Reflectance And Optical Contrast Of Old Manuscripts: Wavelength Dependence
+crossref,3,1,2007,https://doi.org/10.1016/j.tcs.2006.10.034,Quasiperiodic Sturmian words and morphisms
+crossref,3,2,2010,https://doi.org/10.1016/j.physleta.2010.01.061,Effects of mirror symmetry on the transmission fingerprints of quasiperiodic photonic multilayers
+crossref,3,3,2023,https://doi.org/10.3788/col202321.060603,Quasiperiodic photonic crystal fiber [Invited]
+crossref,3,4,2009,https://doi.org/10.2528/pierb09091701,PHOTONIC BANDGAPS IN QUASIPERIODIC MULTILAYER STRUCTURES USING FOURIER TRANSFORM OF THE REFRACTIVE INDEX PROFILE
+crossref,3,5,2006,https://doi.org/10.1364/meta.2006.thd13,Quasiperiodic Photonic Crystals: a Structure between Random and Periodic
+crossref,3,6,2007,https://doi.org/10.4028/www.scientific.net/ssp.130.33,Quasiperiodic Photonic and Phononic Crystals
+crossref,3,7,2008,https://doi.org/10.1017/cbo9780511575228.004,One-dimensional photonic crystals – multilayer stacks
+crossref,3,8,2007,https://doi.org/10.4028/3-908451-40-x.33,Quasiperiodic Photonic and Phononic Crystals
+crossref,3,9,2008,https://doi.org/10.1063/1.3010299,All-optical diode action with quasiperiodic photonic crystals
+crossref,3,10,1994,https://doi.org/10.2172/93752,Normal-incidence multilayer mirror X-ray microscope. Final report
+crossref,3,11,2004,https://doi.org/10.1063/1.1762705,Quasiperiodic photonic crystal microcavity lasers
+crossref,3,12,2013,https://doi.org/10.1016/j.ijleo.2012.12.047,Omnidirectional photonic band gaps enhanced by Fibonacci quasiperiodic one-dimensional ternary plasma photonic crystals
+crossref,3,13,2014,https://doi.org/10.1016/j.ijleo.2014.02.041,Theoretical study of light localization in photonic bandgaps of organic octagonal quasiperiodic photonic crystal slabs
+crossref,3,14,2021,https://doi.org/10.2139/ssrn.3986235,TPP-Assisted Multi-Band Absorption Enhancement in Graphene Based on Fibonacci Quasiperiodic Photonic Crystal
+crossref,3,15,2005,https://doi.org/10.1063/1.1914967,Photonic band-gap engineering of quasiperiodic photonic crystals
+crossref,3,16,2010,https://doi.org/10.1103/physrevb.82.045119,Light localization in photonic band gaps of quasiperiodic dielectric structures
+crossref,3,17,2008,https://doi.org/10.1515/9781400828241-006,4. The Multilayer Film: A One-Dimensional Photonic Crystal
+crossref,3,18,2014,https://doi.org/10.1016/j.optcom.2014.07.043,Influence of graded index materials on the photonic localization in one-dimensional quasiperiodic (Thue–Mosre and Double-Periodic) photonic crystals
+crossref,3,19,2010,https://doi.org/10.1016/j.ssc.2010.07.023,Quasiperiodic magnonic superlattices with mirror symmetry
+crossref,3,20,2008,https://doi.org/10.1117/12.767231,All-optical diode action with Thue-Morse quasiperiodic photonic crystals
+crossref,3,21,2012,https://doi.org/10.1109/icmmt.2012.6230426,Enhancement of ominidirectional photonic band gaps with Fibonacci quasiperiodic one-dimensional ternary plasma photonic crystals
+crossref,3,22,2011,https://doi.org/10.2307/j.ctvcm4gz9.8,The Multilayer Film:
+crossref,3,23,2012,https://doi.org/10.1103/physreva.85.013807,Surface solitons in quasiperiodic nonlinear photonic lattices
+crossref,3,24,2017,https://doi.org/10.1109/ipcon.2017.8116060,Multilayer silicon integrated photonic platforms for 3D photonic devices and circuits
+crossref,3,25,2012,https://doi.org/10.1117/12.921371,Microwave properties of nonlinear one-dimensional quasiperiodic photonic crystals
+crossref,4,1,2001,https://doi.org/10.1364/oic.2001.wd4,Design of omnidirectional reflectors with quarter-wave dielectric stacks for optical telecommunication
+crossref,4,2,1997,https://doi.org/10.1364/oic.1998.mc.6,Fabrication of Distributed Bragg and quarter wave reflectors for visible to mid-IR applications by reactive sputtering of silicon oxides
+crossref,4,3,2002,https://doi.org/10.1364/ao.41.003187,Design of omnidirectional high reflectors with quarter-wave dielectric stacks for optical telecommunication bands
+crossref,4,4,2016,https://doi.org/10.1109/wocc.2016.7506636,Tunable-difference dual wavelength V-cavity laser based on quarter-wave coupler
+crossref,4,5,2013,https://doi.org/10.1117/1.oe.52.8.086103,Laser-induced damage of rugate and quarter-wave stacks high reflectors deposited by ion-beam sputtering
+crossref,4,6,2024,https://doi.org/10.20944/preprints202410.2477.v1,Double-Sided Metasurfaces for Dual Band Mid-Wave and Long-Wave Infrared Reflectors
+crossref,4,7,2002,https://doi.org/10.1364/ao.41.005172,Determination of refractive indices of quarter-wavelength Bragg reflectors by reflectance measurements in wavelength and angular domains
+crossref,4,8,2019,https://doi.org/10.1117/12.2521909,Athermalization optical design of dual-wavelength infrared optical system with double-layer harmonic elements
+crossref,4,9,1979,https://doi.org/10.1109/t-su.1979.31127,Nonsymmetrical SAW Filters with Quarter Wave Reflectors
+crossref,4,10,2019,https://doi.org/10.1002/adom.201900845,Enhanced Tunable Light Absorption in Nanostructured Si Arrays Based on Double‐Quarter‐Wavelength Resonance
+crossref,4,11,1969,https://doi.org/10.1007/bf01418103,Periodic resonant reflectors having quarter-wave air intervals
+crossref,4,12,1995,https://doi.org/10.1007/s10043-995-0323-4,Finite Element Analysis of Thermal Characteristics in Continuous Wave Long Wavelength Surface Emitting Lasers (II): Semiconductor Distributed Bragg Reflectors
+crossref,4,13,2024,https://doi.org/10.3390/photonics11121132,Double-Sided Metasurfaces for Dual-Band Mid-Wave and Long-Wave Infrared Reflectors
+crossref,4,14,2014,https://doi.org/10.1002/mop.28339,High‐selectivity wideband bandpass filter using quarter‐wave coupled lines and quarter‐wave series transformers
+crossref,4,15,1991,https://doi.org/10.1364/oam.1991.tuee5,Short wavelength (4.5–12.4 nm) multilayer reflectors
+crossref,4,16,2026,https://doi.org/10.2139/ssrn.7372002,Characterization of average acoustic energy density in quarter-wavelength ultrasonic standing wave fields using acoustophoretic analysis
+crossref,4,17,1997,https://doi.org/10.1016/s0030-4018(96)00634-7,Electro-nanomechanically wavelength-tunable integrated-optical Bragg reflectors
+crossref,4,18,2018,https://doi.org/10.1117/12.2518363,Double wavelength multifunctional optical tweezers
+crossref,4,19,1992,https://doi.org/10.1364/oic.1992.omb5,Design a Quarter Wave Retardation Mirror with Optical Thin Film Coating
+crossref,4,20,1998,https://doi.org/10.1016/s0030-4018(97)00504-x,Electro-nanomechanically wavelength-tunable integrated-optical Bragg reflectors
+crossref,4,21,1998,https://doi.org/10.1063/1.122852,Highly reflective GaN/Al0.34Ga0.66N quarter-wave reflectors grown by metal organic chemical vapor deposition
+crossref,4,22,1996,https://doi.org/10.1063/1.117256,Wide bandwidth (100) GaAs/fluorides quarter-wavelength Bragg reflectors grown by molecular beam epitaxy
+crossref,4,23,2010,https://doi.org/10.5772/8400,Planar Quarter Wave Stack Reflectors Prepared from Chalcogenide Ge-Se and Polymer Polystyrene Thin Films
+crossref,4,24,1995,https://doi.org/10.1088/0963-9659/4/3/001,Optical heterodyne measurement of the wavelength dependence of quarter-wave plates' retardation
+crossref,4,25,1984,https://doi.org/10.1364/oic.1984.tuc4,Thin Film Quarter Wave Retarders
+crossref,5,1,2024,https://doi.org/10.2139/ssrn.5015355,Delta Length Extension of Non-Commensurate Transmission Line Combiner for Dual-Mode Dual-Band Outphasing Power Amplifier
+crossref,5,2,2024,https://doi.org/10.2139/ssrn.5028311,A Novel Dual-Band Power Amplifier with Integrated Harmonic Control Based on Dual Transmission Lines
+crossref,5,3,2024,https://doi.org/10.1109/atoms60779.2024.10921528,High Frequency Ratio Dual Band Metamaterial Transmission Lines
+crossref,5,4,2016,https://doi.org/10.1016/j.ijleo.2016.01.086,Coupled-lines narrow-band band pass filter with ultra wide upper stopband
+crossref,5,5,2010,https://doi.org/10.1002/9780470688922.ch4,Circuits Constructed with Commensurate Transmission Lines: Properties of Transmission Line Circuits in the Richard Domain
+crossref,5,6,2017,https://doi.org/10.1109/mwsym.2017.8058845,Design of dual-band −90°/+90° transmission lines for miniaturized dual-band 1:4 rat-race couplers
+crossref,5,7,2025,https://doi.org/10.2528/pierc24120901,Dual-band Filters with Adjustable Bandwidth and Wide Stopband Using CRLH Transmission Line Theory
+crossref,5,8,2025,https://doi.org/10.1109/iscas56072.2025.11043671,Multilayer RF Dual-Band Bandpass Filters With Quasi-Flat Group-Delay Behavior and Multiple Stopband Transmission Zeros
+crossref,5,9,2011,https://doi.org/10.1109/eptc.2011.6184474,A new dual-band Wilkinson power divider using arbitrary-length dual transmission lines
+crossref,5,10,2008,https://doi.org/10.1109/meta.2008.4723611,Novel dual-band microwave components using composite right / left-handed transmission lines
+crossref,5,11,2016,https://doi.org/10.1109/usnc-ursi.2016.7588511,Dual-band filter using composite transmission lines for RFID and energy harvesting applications
+crossref,5,12,2019,https://doi.org/10.1109/apmc46564.2019.9038316,A Compact Dual-Band Crossover with Π-Shaped Transmission Lines
+crossref,5,13,2019,https://doi.org/10.1587/elex.16.20190127,Individually controllable dual-band bandpass filter with multiple transmission zeros and wide stopband
+crossref,5,14,2008,https://doi.org/10.1109/mwsym.2008.4633257,Directional dual band distributed power amplifier with composite left/right-handed transmission lines
+crossref,5,15,2009,https://doi.org/10.1109/apmc.2009.5384322,Novel topology for low-cost dual-band stopband filters
+crossref,5,16,2025,https://doi.org/10.1016/j.mejo.2025.106552,A novel dual-band power amplifier with integrated harmonic control based on dual transmission lines
+crossref,5,17,2018,https://doi.org/10.13164/re.2018.1056,Design of Miniaturized Dual-Band Wilkinson Power Divider Using Dual and Cascade Pi-Shaped Transmission Lines
+crossref,5,18,2006,https://doi.org/10.1109/apmc.2006.4429616,Novel microstrip dual-band bandstop filter with controllable dual-stopband response
+crossref,5,19,2015,https://doi.org/10.1109/apmc.2015.7411655,A microstrip dual-band crossover with asymmetrical transmission lines
+crossref,5,20,2012,https://doi.org/10.1109/apmc.2012.6421503,Size reduced dual-band isolation circuits using hybrid right-handed transmission Lines for triplexers
+crossref,5,21,2008,https://doi.org/10.1109/aps.2008.4619488,An optically reconfigurable dual-band branch-line coupler with artificial transmission lines
+crossref,5,22,2016,https://doi.org/10.1109/piers.2016.7735264,A Dual-band Balanced Amplifier with CRLH Transmission Lines Fully Implemented
+crossref,5,23,2025,https://doi.org/10.36227/techrxiv.173835504.45471648/v1,Synthesis of Dual-Band Bandpass Filters With Short-Circuited Multiconductor Transmission Lines and Shunt Open Stubs
+crossref,5,24,2022,https://doi.org/10.1016/j.aeue.2022.154367,A miniaturized dual-band bandpass filter with sharp roll-off rate using coupled lines and dual transmission lines
+crossref,5,25,2010,https://doi.org/10.1109/mwsym.2010.5515717,Dual-band hybrid balun structure using transmission-lines and lumped component resonators
+crossref,6,1,1997,https://doi.org/10.1007/bf01219774,The Lyapunov exponent and joint spectral radius of pairs of matrices are hard?when not impossible?to compute and to approximate
+crossref,6,2,2026,https://doi.org/10.1112/blms.70546,Lyapunov‐maximizing measures for certain pairs of matrices
+crossref,6,3,2009,https://doi.org/10.1007/s10444-009-9130-y,On the joint spectral radius of matrices of order 2 with equal spectral radius
+crossref,6,4,1995,https://doi.org/10.4064/sm-114-1-29-38,On the joint spectral radius of commuting matrices
+crossref,6,5,2022,https://doi.org/10.1007/s10955-022-02910-w,Lyapunov Spectrum Properties and Continuity of the Lower Joint Spectral Radius
+crossref,6,6,1962,https://doi.org/10.21136/cmj.1962.100539,Norms and the spectral radius of matrices
+crossref,6,7,2009,https://doi.org/10.1007/978-3-540-95980-9_4,Nonnegative Integer Matrices
+crossref,6,8,2011,https://doi.org/10.1093/imrn/rnr011,Integer Symmetric Matrices of Small Spectral Radius and Small Mahler Measure
+crossref,6,9,1999,https://doi.org/10.4064/sm-132-1-15-27,On the joint spectral radius of a nilpotent Lie algebra of matrices
+crossref,6,10,2026,https://doi.org/10.21275/sr26109233300,Eccentricity-Based Bounds for the Spectral Radius of Graph Matrices
+crossref,6,11,2022,https://doi.org/10.1016/j.laa.2022.08.029,On the joint spectral radius of nonnegative matrices
+crossref,6,12,2017,https://doi.org/10.1016/j.laa.2017.02.023,Generic properties of the lower spectral radius for some low-rank pairs of matrices
+crossref,6,13,2013,https://doi.org/10.1109/cis.2013.174,The Finiteness Conjecture for the Joint Spectral Radius of a Pair of Matrices
+crossref,6,14,1980,https://doi.org/10.21136/cpm.1980.118067,$\ell_{\infty}$-norm of iterates and the spectral radius of matrices
+crossref,6,15,2015,https://doi.org/10.1515/spma-2015-0011,A new bound for the spectral radius of Brualdi-Li matrices
+crossref,6,16,1997,https://doi.org/10.1016/0024-3795(95)00691-5,Graph theoretic aspects of maximizing the spectral radius of nonnegative matrices
+crossref,6,17,2009,https://doi.org/10.1007/978-3-540-95980-9_5,On the Finiteness Property for Rational Matrices
+crossref,6,18,2018,https://doi.org/10.1201/9780429435508-5,Spectral radius: light tail
+crossref,6,19,2018,https://doi.org/10.1201/9780429435508-6,Spectral radius: k-circulant
+crossref,6,20,2008,https://doi.org/10.1016/j.laa.2007.09.036,Optimal norms and the computation of joint spectral radius of matrices
+crossref,6,21,2022,https://doi.org/10.1515/spma-2022-0165,Bounds for the spectral radius of nonnegative matrices and generalized Fibonacci matrices
+crossref,6,22,1996,https://doi.org/10.1016/0024-3795(95)00258-8,Maximizing the spectral radius of fixed trace diagonal perturbations of nonnegative matrices
+crossref,6,23,2012,https://doi.org/10.1109/cdc.2012.6425992,Joint spectral radius of rank one matrices and the maximum cycle mean problem
+crossref,6,24,2018,https://doi.org/10.1201/9780429435508-10,Heavy-tailed input: spectral radius
+crossref,6,25,2007,https://doi.org/10.7153/oam-01-32,Optimization of the spectral radius of nonnegative matrices
+crossref,7,1,2022,https://doi.org/10.1016/j.automatica.2022.110574,Non-Sturmian sequences of matrices providing the maximum growth rate of matrix products
+crossref,7,2,2017,https://doi.org/10.1017/etds.2017.18,"Joint spectral radius, Sturmian measures and the finiteness conjecture"
+crossref,7,3,2016,https://doi.org/10.1016/j.laa.2015.10.017,Hourglass alternative and the finiteness conjecture for the spectral characteristics of sets of non-negative matrices
+crossref,7,4,2015,https://doi.org/10.4310/mrl.2015.v22.n2.a4,A uniform version of a finiteness conjecture for CM elliptic curves
+crossref,7,5,2004,https://doi.org/10.1201/9780203998069-15,Geometric Theory of Generalized Free-Boundary Problems. Non- Maximal Solutions
+crossref,7,6,2013,https://doi.org/10.1109/cis.2013.174,The Finiteness Conjecture for the Joint Spectral Radius of a Pair of Matrices
+crossref,7,7,2018,https://doi.org/10.1016/s0252-9602(18)30828-2,Yau's uniformization conjecture for manifolds with non-maximal volume growth
+crossref,7,8,1995,https://doi.org/10.1016/0024-3795(93)00052-2,The finiteness conjecture for the generalized spectral radius of a set of matrices
+crossref,7,9,2026,https://doi.org/10.13001/ela.2026.9703,A finiteness result for complex Hadamard matrices in maximal Abelian self-adjoint subalgebras of $\rm M_n (\mathbb{C})$
+crossref,7,10,2026,https://doi.org/10.1142/s2010326326500206,Numerical ranges of non-normal random matrices: Elliptic Ginibre and non-Hermitian Wishart ensembles
+crossref,7,11,2018,https://doi.org/10.5565/publmat6221807,Fundamental matrices and Green matrices for non-homogeneous elliptic systems
+crossref,7,12,2022,https://doi.org/10.1017/9781009072502.003,Non-finiteness in the Literature
+crossref,7,13,2017,https://doi.org/10.15381/pes.v20i1.13753,Nonlinear Elliptic Equations with Maximal Growth Range
+crossref,7,14,2017,https://doi.org/10.1007/978-88-7642-607-0_2,Maximal regular flows for non-smooth vector fields
+crossref,7,15,2018,https://doi.org/10.1016/j.tcs.2017.11.011,Sturmian images of non Sturmian words and standard morphisms
+crossref,7,16,2004,https://doi.org/10.1201/9780203998069.ch8,Geometric Theory of Generalized Free-Boundary Problems. Non-Maximal Solutions
+crossref,7,17,1993,https://doi.org/10.1090/s0002-9939-1993-1150646-7,Symmetric nilpotent matrices with maximal rank and a conjecture of Grothendieck-Koblitz
+crossref,7,18,2025,https://doi.org/10.5802/crmath.721,A non-vanishing conjecture for cotangent bundles on elliptic surfaces
+crossref,7,19,2020,https://doi.org/10.4171/dm/800,Schur-Finiteness (and Bass-Finiteness) Conjecture for Quadric Fibrations and Families of Sextic du Val del Pezzo Surfaces
+crossref,7,20,2022,https://doi.org/10.1017/9781009072502.006,Non-finiteness as the Bridge for Process Compression
+crossref,7,21,2022,https://doi.org/10.1017/9781009072502.007,Revisiting the Controversial English Constructions with Non-finiteness
+crossref,7,22,2022,https://doi.org/10.1017/9781009072502.008,Revisiting the Controversial Chinese Constructions with Non-finiteness
+crossref,7,23,2008,https://doi.org/10.1017/cbo9780511735226.004,Schanuel's conjecture for non-isoconstant elliptic curves over function fields
+crossref,7,24,1993,https://doi.org/10.2307/2159828,Symmetric Nilpotent Matrices with Maximal Rank and a Conjecture of Grothendieck-Koblitz
+crossref,7,25,2017,https://doi.org/10.5802/jolt.931,"Nilpotent Orbits: Finiteness, Separability and Howe's Conjecture"
+crossref,8,1,2017,https://doi.org/10.1007/978-3-319-71261-1_13,Accumulation Sets
+crossref,8,2,2010,https://doi.org/10.1007/s00222-010-0246-y,Maximal Lyapunov exponents for random matrix products
+crossref,8,3,2025,https://doi.org/10.1016/j.exmath.2025.125733,Computation of Lyapunov exponents of matrix products
+crossref,8,4,1986,https://doi.org/10.1007/bfb0076832,Unique ergodicity and random matrix products
+crossref,8,5,2017,https://doi.org/10.1007/978-3-319-71261-1_12,Entropy Spectrum
+crossref,8,6,2019,https://doi.org/10.1088/1361-6544/ab31d1,Effective estimates on the top Lyapunov exponents for random matrix products
+crossref,8,7,2009,https://doi.org/10.1115/1.802953.paper57,Lyapunov Exponents Spectrum Estimation
+crossref,8,8,2014,https://doi.org/10.1017/cbo9781139976602.004,Extremal Lyapunov exponents
+crossref,8,9,2021,https://doi.org/10.22541/au.163257147.79616595/v1,"STABILITY OF LYAPUNOV EXPONENTS, WEAK INTEGRAL SEPARATION AND NONUNIFORM DICHOTOMY SPECTRUM"
+crossref,8,10,2022,https://doi.org/10.2139/ssrn.4044302,Chaos Classification in Fermionic Instanton Solutions by the Generalized Alignment Index (Gali) Spectrum and Lyapunov Exponents Spectrum
+crossref,8,11,2017,https://doi.org/10.1007/978-3-319-71261-1_10,Cocycles and Lyapunov Exponents
+crossref,8,12,2017,https://doi.org/10.1007/978-3-319-71261-1_2,Lyapunov Exponents and Regularity
+crossref,8,13,2017,https://doi.org/10.1007/978-3-319-71261-1_5,Preservation of Lyapunov Exponents
+crossref,8,14,2024,https://doi.org/10.2139/ssrn.4792609,Zero Lyapunov Exponents in Transitive Skew-Products of Iterated Function Systems
+crossref,8,15,2015,https://doi.org/10.7763/ijmmm.2016.v4.244,Estimation of Spectrum Eigenvalues Dynamic System on the Basis of Application Lyapunov Exponents
+crossref,8,16,1986,https://doi.org/10.1007/bfb0076851,The Lyapunov spectrum of a stochastic flow of diffeomorphisms
+crossref,8,17,2026,https://doi.org/10.2139/ssrn.6999342,"Lyapunov Exponents, Rotation Numbers and Invariant Measures for Scalar Delay Differential Equations with Multiplicative Noise"
+crossref,8,18,2017,https://doi.org/10.1016/j.proeng.2017.09.215,Lyapunov Exponents and Rotation Numbers in Rotor- and Vehicle Dynamics
+crossref,8,19,2000,https://doi.org/10.1023/a:1004661918667,Optimal Control Problem for the Lyapunov Exponents of Random Matrix Products
+crossref,8,20,2007,https://doi.org/10.1017/cbo9781107326026.004,Lyapunov Exponents for Linear Extensions
+crossref,8,21,2007,https://doi.org/10.1017/cbo9781107326026.013,Stable Ergodicity and Lyapunov Exponents. More Examples of Systems with Nonzero Exponents
+crossref,8,22,2007,https://doi.org/10.1017/cbo9781107326026.012,Measure-Theoretic Entropy and Lyapunov Exponents
+crossref,8,23,2019,https://doi.org/10.1007/s00220-019-03412-9,Entropy Spectrum of Lyapunov Exponents for Nonhyperbolic Step Skew-Products and Elliptic Cocycles
+crossref,8,24,2026,https://doi.org/10.2139/ssrn.6663919,Quantitative Analyticity for Lyapunov Exponents of Random Products of Matrices with Explicit Polydiscs and Cauchy Coefficient Bounds
+crossref,8,25,2016,https://doi.org/10.2991/978-94-6239-124-6_3,Abstract Continuity of Lyapunov Exponents
+openalex,1,1,2017,https://doi.org/10.1002/adom.201600833,Aperiodic Metal‐Dielectric Multilayers as Highly Efficient Sunlight Reflectors
+openalex,1,2,2020,https://doi.org/10.1364/oe.376339,Reflective aperiodic multilayer filters for metrology at XUV sources
+openalex,1,3,2019,https://doi.org/10.1021/acscentsci.8b00802,Ultranarrow-Band Wavelength-Selective Thermal Emission with Aperiodic Multilayered Metamaterials Designed by Bayesian Optimization
+openalex,1,4,2015,https://doi.org/10.31390/gradschool_dissertations.3259,Optimized Aperiodic Multilayer Structures for Absorbers and Thermal Emitters
+openalex,1,5,2025,https://doi.org/10.1038/s41598-025-99995-6,Inverse designed aperiodic multilayer perfect absorbers for mid infrared enable tunability switchability and angular robustness
+openalex,1,6,2017,https://doi.org/10.31390/gradschool_theses.4416,Aperiodic Multilayer Graphene Based Tunable and Switchable Thermal Emitter at Mid-infrared Frequencies
+openalex,1,7,2019,https://doi.org/10.1364/oe.27.030654,Sensitivity of resonance properties of all-dielectric multilayers driven by statistical fluctuations
+openalex,1,8,2024,https://doi.org/10.1021/acsomega.4c01792,Optimization of Dielectric-Metal Multilayer Structure for Color-Preserving Radiative Cooling Window
+openalex,1,9,2023,https://doi.org/10.1002/mop.33602,Simple structured ultranarrow‐band metamaterial perfect absorber with dielectric‐dielectric‐metal configuration
+openalex,1,10,2020,https://doi.org/10.1109/access.2020.3000069,Grating Lobes Reduction Using a Multilayer Frequency Selective Surface on a Dual-Polarized Aperture Array Antenna in Ka-Band
+openalex,1,11,2020,https://doi.org/10.22215/etd/2020-13943,Multi-Layer Aperiodic Dielectric Stack Structures for High Performance Electromagnetic Spectral Shaping from mm-Wave to mid-IR Frequencies
+openalex,1,12,2021,https://doi.org/10.1109/jphot.2021.3113924,Optimization of Epsilon-Near-Zero Multilayers for Near-Perfect Light Absorption Using an Enhanced Genetic Algorithm
+openalex,1,13,2024,https://doi.org/10.1002/admt.202302187,Multilayer Optics for Synchrotron Applications
+openalex,1,14,2014,https://doi.org/10.4233/uuid:0ae6e349-07c4-4ca6-9393-71f1dba14db8,Dual-Band Planar Wide-Angle Scanning Phased Arrays
+openalex,1,15,2022,https://doi.org/10.1088/1402-4896/ac9ca9,Comprehensive study of singular points in a PT-symmetric Thue-Morse multilayer
+openalex,1,16,2022,https://doi.org/10.2528/pierm22061804,SBD SYNTHESIS OF DUAL-BAND PERTURBED MINKOWSKI MONOPOLE FRACTAL ANTENNAS
+openalex,1,17,2020,https://doi.org/10.1016/j.revip.2020.100041,Surface waves at metal-dielectric interfaces: Material science perspective
+openalex,1,18,2021,https://doi.org/10.1007/s40766-021-00015-w,"Frontiers of light manipulation in natural, metallic, and dielectric nanostructures"
+openalex,1,19,2019,https://openalex.org/W3002686824,Design and Optimization of Dielectric Metasurface Optics
+openalex,1,20,2026,https://doi.org/10.1364/opticaopen.33438319,Joint metasurface RCWA/FDTD and multilayer transfer-matrix synthesis
+openalex,1,21,2024,https://doi.org/10.3390/s24186144,Dual-Band Passive Beam Steering Antenna Technologies for Satellite Communication and Modern Wireless Systems: A Review
+openalex,1,22,2022,https://doi.org/10.1038/s41598-022-20052-7,Multilayer acoustic invisibility cloak based on composite lattice
+openalex,1,23,2024,https://doi.org/10.1117/1.ap.6.5.056006,Nested deep transfer learning for modeling of multilayer thin films
+openalex,1,24,2025,https://doi.org/10.1007/s11082-024-08006-x,Deep learning and machine learning based highly accurate reflection prediction model for multi layers anti-reflection coatings
+openalex,1,25,2025,https://doi.org/10.1021/acsami.5c01072,A Metallic Glass-Based Dual-Band-Selective Emitter with Near-Perfect Absorption in Atmospheric Windows
+openalex,2,1,2010,https://doi.org/10.1103/physrevd.81.122001,Measurement of thermal noise in multilayer coatings with optimized layer thickness
+openalex,2,2,2013,https://doi.org/10.1038/nphoton.2013.174,Tenfold reduction of Brownian noise in high-reflectivity optical coatings
+openalex,2,3,2014,https://doi.org/10.1063/1.4904827,Metasurface optical antireflection coating
+openalex,2,4,2024,https://doi.org/10.1002/smsc.202400179,Thickness‐ and Wavelength‐Dependent Nonlinear Optical Absorption in 2D Layered MXene Films
+openalex,2,5,2017,https://doi.org/10.1117/12.2296228,Phase distortion and thickness variation in the design of optical coatings
+openalex,2,6,2007,https://doi.org/10.1364/ao.47.00c124,Estimation of the average residual reflectance of broadband antireflection coatings
+openalex,2,7,2020,https://doi.org/10.1364/oe.398532,Terahertz optical thickness and birefringence measurement for thermal barrier coating defect location
+openalex,2,8,2025,https://doi.org/10.1364/ao.555333,Coating design by optimizing field penetration to minimize phase variations for multi-wavelength adaptive optics
+openalex,2,9,2010,https://doi.org/10.3788/col201008s1.0207,Analysis and fabrication of antireflection coating with ultralow residual reflectance for single wavelength
+openalex,2,10,2013,https://doi.org/10.3390/ma6072819,Optical Constants of Crystallized TiO2 Coatings Prepared by Sol-Gel Process
+openalex,2,11,1983,https://openalex.org/W1535922808,Optical coating in space
+openalex,2,12,2019,https://openalex.org/W2962757030,Optical coatings for gravitational waves detectors
+openalex,2,13,2019,https://openalex.org/W2965909524,Optical monitoring in fabrication of optical coatings
+openalex,2,14,2012,https://doi.org/10.1063/1.3703670,Optically optimal wavelength-scale patterned ITO/ZnO composite coatings for thin film solar cells
+openalex,2,15,2000,https://doi.org/10.15760/etd.1939,Optical Properties of Nanostructured Dielectric Coatings
+openalex,2,16,2014,https://doi.org/10.1063/1.4896527,Ultra-thin optical interference coatings on rough and flexible substrates
+openalex,2,17,2015,https://doi.org/10.7567/apex.8.092501,Shallow-grating coupler with optimized anti-reflection coating for high-efficiency optical output into multimode fiber
+openalex,2,18,2015,https://doi.org/10.1117/12.2187522,Optical coatings and metamaterials
+openalex,2,19,2021,https://doi.org/10.1016/j.enbuild.2021.111129,Thermal optimization of a novel thermo-optically responsive SS-PCM coatings for building enclosures
+openalex,2,20,2023,https://doi.org/10.3390/coatings13020369,Designing Optical Coatings with Incorporated Thin Metal Films
+openalex,2,21,2005,https://doi.org/10.1088/1464-4258/7/8/l01,Hybrid optical coating design for omnidirectional antireflection purposes
+openalex,2,22,2001,https://doi.org/10.1088/0022-3727/34/21/303,Optimizing analysis of W-AlN cermet solar absorbing coatings
+openalex,2,23,2015,https://doi.org/10.3390/s151229890,Study on the Sensing Coating of the Optical Fibre CO2 Sensor
+openalex,2,24,2019,https://doi.org/10.3390/coatings9020106,Characterization of HfO2 Optical Coatings Deposited by MF Magnetron Sputtering
+openalex,2,25,2006,https://openalex.org/W2601325440,"High-accuracy characterization of optical components : detectors, coatings and fibers"
+openalex,3,1,2021,https://doi.org/10.1103/revmodphys.93.045001,The Fibonacci quasicrystal: Case study of hidden dimensions and multifractality
+openalex,3,2,2014,https://doi.org/10.1007/s11071-014-1422-1,Local symmetry dynamics in one-dimensional aperiodic lattices: a numerical study
+openalex,3,3,2017,https://doi.org/10.70675/12e84adeza269z4922z822dz14399bc69b60,Electronic properties of quasicrystals
+openalex,3,4,2005,https://doi.org/10.1088/0305-4470/38/50/m01,Author index with titles
+openalex,4,1,2024,https://doi.org/10.3390/photonics11121132,Double-Sided Metasurfaces for Dual-Band Mid-Wave and Long-Wave Infrared Reflectors
+openalex,4,2,2019,https://doi.org/10.1088/1742-6596/1400/6/066005,Investigation of the optical properties of a spherical distributed Bragg reflector
+openalex,4,3,2022,https://doi.org/10.1103/physreva.106.063514,Wavy optical grating: Wideband reflector and Fabry-Pérot bound states in the continuum
+openalex,4,4,2010,https://doi.org/10.1007/s00340-010-4242-0,Rapid and sensitive trace gas detection with continuous wave Optical Parametric Oscillator-based Wavelength Modulation Spectroscopy
+openalex,4,5,2011,https://openalex.org/W161468793,Characterizing reflector-feed interaction for parabolic reflector antennas
+openalex,4,6,2024,https://doi.org/10.3390/nano14080662,Optical Second Harmonic Generation of Low-Dimensional Semiconductor Materials
+openalex,4,7,2014,https://doi.org/10.1186/1556-276x-9-427,Tunable optical filters with wide wavelength range based on porous multilayers
+openalex,4,8,2012,https://doi.org/10.1073/pnas.1210686109,Giant birefringence in optical antenna arrays with widely tailorable optical anisotropy
+openalex,4,9,2011,https://doi.org/10.70675/9c677d60z1457z4111z8615z4ca5e606d13f,A contribution to photonic MEMS : study of optical resonators and interferometers based on all-silicon Bragg reflectors
+openalex,4,10,2012,https://doi.org/10.1002/mmce.20637,Harmonic generation and wave mixing in nonlinear metamaterials and photonic crystals (Invited paper)
+openalex,4,11,2012,https://doi.org/10.1002/lpor.201100036,Continuous‐wave optical parametric oscillator based infrared spectroscopy for sensitive molecular gas sensing
+openalex,4,12,2016,https://openalex.org/W2562847337,Design of Ultra-wideband Reflectors
+openalex,4,13,2012,https://openalex.org/W791089922,High-Power Optically Pumped Semiconductor Lasers for Near Infrared Wavelengths
+openalex,4,14,2019,https://doi.org/10.1364/ol.44.001520,Dielectric laser electron acceleration in a dual pillar grating with a distributed Bragg reflector
+openalex,4,15,2015,https://doi.org/10.25560/61332,Extending the wavelength coverage of frequency-doubled fibre lasers
+openalex,4,16,1977,https://doi.org/10.6100/ir53284,Feeds and reflector antennas for shaped beams
+openalex,4,17,2002,https://doi.org/10.1016/s0006-3495(02)75414-3,Three-Dimensional High-Resolution Second-Harmonic Generation Imaging of Endogenous Structural Proteins in Biological Tissues
+openalex,4,18,2024,https://doi.org/10.1364/ao.519988,Temperature effects in narrow-linewidth optical cavity control with a surrogate quasi-second-harmonic field
+openalex,4,19,2017,https://doi.org/10.1088/1361-6668/aa7495,Superconducting nanowire single-photon detector on dielectric optical films for visible and near infrared wavelengths
+openalex,4,20,2018,https://doi.org/10.1038/s41565-018-0161-8,Continuous-wave upconverting nanoparticle microlasers
+openalex,4,21,2017,https://doi.org/10.1088/1361-6463/aa7bfd,Optically pumped VECSELs: review of technology and progress
+openalex,4,22,2016,https://doi.org/10.32657/10356/67328,Sub-wavelength structures and applications
+openalex,4,23,2016,https://openalex.org/W3017804766,"Guided-mode resonant filters and reflectors: Principles, design, and fabrication"
+openalex,4,24,1991,https://doi.org/10.2172/10123252,The application of the symmetry properties of optical second harmonic generation to studies of interfaces and gases
+openalex,4,25,2023,https://doi.org/10.1364/oe.496447,Integrated microcavity optomechanics with a suspended photonic crystal mirror above a distributed Bragg reflector
+openalex,5,1,2012,https://doi.org/10.2528/pier11120103,DUAL-WIDEBAND BANDPASS FILTERS WITH EXTENDED STOPBAND BASED ON COUPLED-LINE AND COUPLED THREE-LINE RESONATORS
+openalex,5,2,2019,https://doi.org/10.1109/access.2019.2899991,Response Diversity of Stub-Loaded Ring Bandpass Filter Based on Commensurate Line Element: Single- and Dual-Band Applications
+openalex,5,3,2018,https://doi.org/10.1109/tmtt.2018.2825342,Wideband Bandpass Filter With Extremely Wide Upper Stopband
+openalex,5,4,2020,https://doi.org/10.3390/electronics9111770,A Design of a Dual-Band Bandpass Filter Based on Modal Analysis for Modern Communication Systems
+openalex,5,5,2005,https://doi.org/10.32657/10356/4063,Ku/Ka band mixers development for satellite communication systems
+openalex,5,6,2005,https://openalex.org/W2788734548,"Ruthroff transmission line transformers, Guanella baluns, lowpass and bandpass filters, and balanced transmission lines using multilayer technology"
+openalex,5,7,2025,https://doi.org/10.11591/ijres.v14.i2.pp490-496,Design of a dual-band bandpass filter with shunt stubs for wireless local area network and satellite communication system
+openalex,5,8,2009,https://openalex.org/W2571331954,Microwave Devices and Antennas Based on Negative-refractive-index Transmission-line Metamaterials
+openalex,5,9,2020,https://doi.org/10.1002/mmce.22189,A planar ultra‐wide band asymmetric rat‐race hybrid coupler
+openalex,5,10,2024,https://doi.org/10.15588/1607-3274-2024-2-2,OPTIMAL SYNTHESIS OF STUB MICROWAVE FILTERS
+openalex,5,11,2009,https://openalex.org/W2727534791,Free-Space Metamaterial Superlenses Using Transmission-line Techniques
+openalex,5,12,2025,https://doi.org/10.1109/lmwt.2025.3578244,A 3-D-Printing-Oriented Coaxial-Line Filter With Wide Out-of-Band Rejection
+openalex,5,13,2015,https://doi.org/10.1109/tmtt.2015.2403841,Reflectionless Filter Structures
+openalex,5,14,2013,https://doi.org/10.15368/theses.2013.87,A Novel Unit Cell Antenna For Highly Integrated Phased Arrays in the SHF Band
+openalex,5,15,2026,https://doi.org/10.5281/zenodo.23624057,"Pair Creation in Space–Time Modulated Media IV: Synthetic Lattices, Gauge Flux and Band Topology"
+openalex,5,16,2016,https://doi.org/10.1109/tmtt.2016.2544318,Highly Efficient Broadband Continuous Inverse Class-F Power Amplifier Design Using Modified Elliptic Low-Pass Filtering Matching Network
+openalex,5,17,2013,https://doi.org/10.1364/boe.4.001472,Laser-written photonic crystal optofluidics for electrochromatography and spectroscopy on a chip
+openalex,5,18,2015,https://openalex.org/W2264148205,Synthesis of filters for digital wireless communications
+openalex,5,19,2021,https://doi.org/10.1109/jmw.2020.3028643,Emerging Trends in Techniques and Technology as Applied to Filter Design
+openalex,5,20,2021,https://doi.org/10.1049/mia2.12204,Equiripple design of low‐pass filter using stub‐loaded Z‐shaped coupled‐line section
+openalex,5,21,2020,https://doi.org/10.1109/access.2020.2989449,Synthesis Design of Equal-Ripple and Quasi-Elliptic Wideband BPFs With Independently Reconfigurable Lower Passband Edge
+openalex,5,22,2008,https://doi.org/10.1155/2008/356049,Compact Bandstop Filters with Extended Upper Passbands
+openalex,5,23,2013,https://doi.org/10.32657/10356/62569,Synthesis and design of planar microstrip bandpass filters with multi-mode resonators
+openalex,5,24,2018,https://doi.org/10.1109/tmtt.2018.2791942,Strongly Enhanced Sensitivity in Planar Microwave Sensors Based on Metamaterial Coupling
+openalex,5,25,2025,https://openalex.org/W7136002035,3D-printed coaxial-line filters for earth observation applications
+openalex,6,1,2026,https://doi.org/10.1112/blms.70546,Lyapunov‐maximizing measures for certain pairs of matrices
+openalex,6,2,2017,https://doi.org/10.1017/etds.2017.18,"Joint spectral radius, Sturmian measures and the finiteness conjecture"
+openalex,6,3,2015,https://doi.org/10.13140/2.1.3331.6641,A note on the Joint Spectral Radius
+openalex,6,4,2025,https://doi.org/10.1016/j.laa.2025.06.024,A hybrid approach to joint spectral radius computation
+openalex,6,5,2010,https://doi.org/10.1016/j.aim.2010.06.008,A rapidly-converging lower bound for the joint spectral radius via multiplicative ergodic theory
+openalex,6,6,2012,https://doi.org/10.1007/s10208-012-9121-0,Exact Computation of Joint Spectral Characteristics of Linear Operators
+openalex,6,7,2024,https://doi.org/10.1137/23m1550621,Spectrum Maximizing Products Are Not Generically Unique
+openalex,6,8,2025,https://doi.org/10.1137/24m1688503,On Pairs of Spectrum Maximizing Products with Distinct Factor Multiplicities
+openalex,6,9,2026,https://doi.org/10.5281/zenodo.21549092,"An Operator Algebra of Cognitive Memory Consolidation: Layered Composition, Lyapunov Stability, and the Cooperative-Survival Theorem"
+openalex,6,10,2006,https://doi.org/10.48550/arxiv.math/0612103,"Positive polynomials in scalar and matrix variables, the spectral theorem and optimization"
+openalex,6,11,2023,https://doi.org/10.1007/s10092-023-00547-z,Elliptic polytopes and invariant norms of linear operators
+openalex,6,12,2011,https://openalex.org/W2285512060,Geometric optimization algorithms for linear regression on fixed-rank matrices
+openalex,6,13,2016,https://doi.org/10.53846/goediss-5477,Cellular dynamics and stable chaos in balanced networks
+openalex,6,14,2018,https://doi.org/10.1017/etds.2017.142,Ergodic optimization in dynamical systems
+openalex,6,15,2022,https://openalex.org/W7112695197,Spectral network identification with generalized diffusive coupling
+openalex,6,16,2026,https://doi.org/10.5281/zenodo.24640888,Approaching an Independent Spectral-Geometric Proof of the Riemann and Dirichlet Generalized Riemann Hypotheses
+openalex,6,17,2024,https://openalex.org/W7126860869,"Advancements in Combinatorial Optimization and Spectral Graph Theory: Approaches to Permanents, Metric Embeddings, and Geometric Graphs"
+openalex,6,18,2012,https://openalex.org/W2099680089,Heuristic optimization methods for three matrix problems
+openalex,6,19,2013,https://doi.org/10.1145/2414416.2414418,Convergence of a Particle-Based Approximation of the Block Online Expectation Maximization Algorithm
+openalex,6,20,2021,https://doi.org/10.70675/a4bbf0d8z2807z4cffz8f7dze598b2ca4324,Time-continuous power-balanced simulation of nonlinear audio circuits : realtime processing framework and aliasing rejection
+openalex,6,21,2026,https://doi.org/10.5281/zenodo.23301966,"Evie's Holy Light: Hierarchical Spectral Methods, Noncommuting Resource Optimization, and Certified Computational Reconfiguration for RSI"
+openalex,6,22,2026,https://doi.org/10.48550/arxiv.2609.01295,"The circular law for non-Hermitian random band matrices: optimal bandwidth, periodic profile and discrete law"
+openalex,6,23,2023,https://doi.org/10.70675/e603f0cbzac22z40c2z9e3dz6b2602693f50,Joint design of control algorithms and communication protocols for Connected and Automated Vehicles
+openalex,6,24,2026,https://doi.org/10.21203/rs.3.rs-11448172/v1,Toward Unified Efficient Sequence Modeling from Kernelized Attention to State Space Transformers via Spectral Operator Theory
+openalex,6,25,2026,https://doi.org/10.5281/zenodo.24519258,"Ratushnyi Neural Repair Coding, Part III: Operational Rate-Distortion Dispersion, the Gray Region, and the Replica Spectral Inequality"
+openalex,7,1,2021,https://doi.org/10.1088/1361-6544/ac0484,The finiteness conjecture holds in (S L 2 Z ⩾ 0) 2 *
+openalex,7,2,2020,https://doi.org/10.70675/44569930z74c5z4360za062zd45544a72571,Fine properties of solutions for quasi-linear elliptic and parabolic equations with non-local and non-standard growth
+openalex,7,3,2026,https://doi.org/10.48550/arxiv.2606.08842,Transcendence of simple geodesics on finite modular covers
+openalex,7,4,2018,https://openalex.org/W2889990603,Growth and integrability in multi-valued dynamics
+openalex,7,5,2020,https://doi.org/10.1112/jlms.12397,The joint spectrum
+openalex,7,6,2024,https://doi.org/10.48550/arxiv.2402.17628,Geometry and Transcendence of the Hexponential
+openalex,7,7,2016,https://doi.org/10.3934/jmd.2016.10.255,The entropy of Lyapunov-optimizing measures of some matrix cocycles
+openalex,7,8,2023,https://doi.org/10.4171/icm2022/66,Survey lecture on billiards
+openalex,7,9,2019,https://openalex.org/W2970350915,7D supersymmetric Yang-Mills theory on toric and hypertoric manifolds
+openalex,7,10,2024,https://doi.org/10.24108/preprints-3113114,Аннотированная библиография по сходимости матричных произведений и теории совместного/обобщенного спектрального радиуса
+openalex,7,11,2009,https://doi.org/10.48550/arxiv.0906.4233,Self-similar blow-up in parabolic equations of Monge--Ampère type
+openalex,7,12,2025,https://doi.org/10.24033/asens.2602,On the space of ergodic measures for the horocycle flow on strata of Abelian differentials
+openalex,7,13,2017,https://openalex.org/W2588162987,Optimal timing decisions in financial markets
+openalex,7,14,2011,https://doi.org/10.1007/s00030-011-0105-6,Local bifurcation-branching analysis of global and “blow-up” patterns for a fourth-order thin film equation
+openalex,7,15,2008,https://doi.org/10.1016/s1631-073x(08)00340-3,"Sommaire / Contents tome 346, janvier–décembre 2008"
+openalex,7,16,2020,https://doi.org/10.25560/79703,Real-analytic perturbation theory: Arnold diffusion in billiards and homoclinic geodesics on hypersurfaces
+openalex,7,17,2019,https://openalex.org/W2960722571,On Singularities and Weak Solutions of Mean Curvature Flow
+openalex,7,18,2026,https://doi.org/10.5281/zenodo.24276245,Ark IV - Half Ranks and the Flux
+openalex,7,19,2020,https://doi.org/10.48550/arxiv.2001.00578,Errata and Addenda to Mathematical Constants
+openalex,7,20,1999,https://doi.org/10.1007/bf02172664,Equiconvergence theorems for differential operators
+openalex,7,21,2021,https://doi.org/10.1093/mnras/stab1726,An MHD spectral theory approach to Jeans’ magnetized gravitational instability
+openalex,7,22,2016,https://doi.org/10.33232/bims.0077.5.6,A Contribution to Metric Diophantine Approximation: the Lebesgue and Hausdorff Theories
+openalex,7,23,2019,https://doi.org/10.4171/owr/2018/49,"Emergence of Structures in Particle Systems: Mechanics, Analysis and Computation"
+openalex,7,24,2026,https://openalex.org/W7140002829,Lexique mathématique anglais-français
+openalex,7,25,2008,https://doi.org/10.1088/1751-8113/41/50/509901,Author index with titles (Volume 41)
+openalex,8,1,2016,https://doi.org/10.1090/bull/1552,"What are Lyapunov exponents, and why are they interesting?"
+openalex,8,2,2026,https://doi.org/10.1090/proc/17510,An isolated Lyapunov exponent
+openalex,8,3,2015,https://doi.org/10.1063/1.4928699,Large-deviation joint statistics of the finite-time Lyapunov spectrum in isotropic turbulence
+openalex,8,4,2019,https://doi.org/10.4119/unibi/2935972,Lyapunov Exponents in the Spectral Theory of Primitive Inflation Systems
+openalex,8,5,2026,https://doi.org/10.2139/ssrn.6663919,Quantitative Analyticity for Lyapunov Exponents of Random Products of Matrices with Explicit Polydiscs and Cauchy Coefficient Bounds
+openalex,8,6,2026,https://doi.org/10.48550/arxiv.2601.04679,Lyapunov spectrum rigidity and simultaneous linearization for random Anosov diffeomorphisms
+openalex,8,7,2026,https://doi.org/10.48550/arxiv.2610.23809,"Lyapunov Exponents in Power Systems: A Survey of Theory and Applications in Stability, Control, Forecasting, and Protection"
+openalex,8,8,2012,https://doi.org/10.83197/8372,Assessing dynamic spinal stability using maximum finite-time Lyapunov exponents
+openalex,8,9,2026,https://doi.org/10.2139/ssrn.6663898,"Quantitative Hölder Regularity, Concentration, and Spectral Applications for Lyapunov Exponents of Random GL(2, ℝ) Cocycles, with Extensions to GL(d, ℝ)"
+openalex,8,10,2025,https://doi.org/10.1016/j.laa.2025.04.014,Partial classification of spectrum maximizing products for pairs of 2 × 2 matrices
+openalex,8,11,2025,https://doi.org/10.48550/arxiv.2503.07872,Global Universality of Singular Values in Products of Many Large Random Matrices
+openalex,8,12,2022,https://doi.org/10.3390/lubricants10090201,Nonlinear Vibration Induced by Friction in a Ball Joint System
+openalex,8,13,2026,https://doi.org/10.5281/zenodo.23191386,Two Training Clocks and a Universal Late Spectrum under Random Reshuffling
+openalex,8,14,2026,https://doi.org/10.5281/zenodo.20496911,Parameter-Induced Decorrelation in Coupled Chaotic Maps: A Lyapunov Time Scale and a Measured Boundary at Phase-Locking Windows
+openalex,8,15,2019,https://doi.org/10.1103/physreve.99.042139,Eigenstate thermalization hypothesis and out of time order correlators
+openalex,8,16,2019,https://doi.org/10.1007/s00332-019-09598-5,"Spectrum of the Koopman Operator, Spectral Expansions in Functional Spaces, and State-Space Geometry"
+openalex,8,17,2026,https://doi.org/10.5281/zenodo.23041319,"ARCHANGEL: Joint Matrix Realization, Exact Directional Compatibility Obstructions, and Sharp Holonomy Bounds"
+openalex,8,18,1997,https://doi.org/10.1103/revmodphys.69.731,Random-matrix theory of quantum transport
+openalex,8,19,2026,https://doi.org/10.3934/math.20261458,Julia and Mandelbrot set-based fractal transformations applied to a 4D memristive chaotic system without equilibria
+openalex,8,20,2009,https://openalex.org/W70250002,Decay exponent of large and small scales in isotropic turbulence
+openalex,8,21,2014,https://doi.org/10.1103/physreve.89.032106,Weak commutation relations and eigenvalue statistics for products of rectangular random matrices
+openalex,8,22,2026,https://doi.org/10.5281/zenodo.20356326,"The Jacobsthal Node in SL(2,R): Cyclotomic Classication, Self-Reference, and the Trace-Field Correspondence with Planar Quasicrystals"
+openalex,8,23,2015,https://doi.org/10.1103/revmodphys.87.1037,Random-matrix theory of Majorana fermions and topological superconductors
+openalex,8,24,2017,https://openalex.org/W2767367849,Sums and Products of Cantor Sets and Two Dimensional Quasicrystal Model
+openalex,8,25,2016,https://doi.org/10.1016/j.laa.2016.10.013,Matrix semigroups with constant spectral radius

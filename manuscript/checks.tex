@@ -1,0 +1,65 @@
+\section{Finite mirrors and limits of the result}\label{finite}
+The rate $t$ is a dimensionless attenuation per cell. For the coded mirror the larger transmitted power fraction is $\exp[-n t\log 2+O(1)]$. The term hidden in $O(1)$ can decide the ranking at a given length. The theorem allows many optimal phases and does not assert uniqueness among sequences containing rare defects.
+
+\subsection{A finite comparison}
+Fix $H=2$, $L=1$ and incident index one. With substrate index one or $3/2$, we evaluated all $2^{17}-2=131{,}070$ nonempty words of lengths 1 through 16, reusing the words for both port choices. Table~\ref{table:finite} compares the phase-zero prefix to the best word at the same cost. The prefix attains the optimum only at lengths 1, 2 and 4 for unit substrate and only at length 1 for substrate $3/2$.
+
+\begin{table}[ht]
+\centering
+\caption{Smaller power reflectance in percent, rounded after exact comparisons. Ties count all words attaining the optimum, including the first. Both code columns use the same physical prefixes.}\label{table:finite}
+\begin{tabular}{@{}rr rrr rrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Substrate 1} & \multicolumn{3}{c}{Substrate $3/2$}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Cells & Words & Code & Best & Ties & Code & Best & Ties\\\midrule
+4 & 16 & 31.37 & 31.37 & 2 & 20.66 & 33.45 & 2\\
+8 & 256 & 36.00 & 69.82 & 2 & 20.66 & 68.65 & 2\\
+12 & 4,096 & 77.85 & 88.29 & 2 & 68.65 & 88.88 & 1\\
+16 & 65,536 & 93.94 & 95.59 & 2 & 91.05 & 95.92 & 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At both wavelengths scalar factors can be removed from the layer matrices if the determinant is retained. For the resulting product with entries $a',b',c',d'$ and determinant $D'$ in physical coordinates, the transmitted power fraction is
+\[
+  \frac{4u_i u_s D'}{(u_i a'+u_s d')^2+(u_i u_s b'-c')^2},
+\]
+where $u_i,u_s$ are now the physical port indices. This expression is rational for our inputs. For every tied optimum and every tested prefix we also used the Fresnel recursion, composing interface amplitudes with round-trip phase factors $-1$ and $-\mathrm i$. The comparisons agree exactly. The archive includes every tied word.
+
+\subsection{Near attainment and sensitivity}
+The diagonal interpolation of the $A,B$ periods gives approximately $0.389980009232$. The difference from $t$ is only about $2.38\cdot10^{-9}$. Iteratively replacing one trial period by their concatenation, retaining a bracket of the diagonal, gives $C,E$ after three improvements. Even this pair cannot be exact. The strict mathematical obstruction need not imply a measurable performance advantage.
+
+The supplementary research record gives further checks with different contrasts. An earlier two-pattern extrapolation at ratio two gives $0.38881376$, already beaten by a 138-cell period at $0.38919968$. The same extrapolation fails at ratio 1.818 with a 922-cell witness. Both witnesses are suboptimal. A trial concatenation that improves the interpolation at two lowers it at 2.25. Even the ordering of two short motifs by long-wavelength reflectance can reverse with the ports. These controls and the earlier finite ties are detailed in the archive's \texttt{README.md}. Theorem~\ref{thm} concerns exactly ratio two. Our model gives no bound for absorption, dispersion, thickness errors, oblique incidence or wavelengths between the two targets.
+
+\section{Reproducing the certificates}\label{replay}
+The supplement contains the manuscript sources, two implementations and a frozen record. From its root, with Python 3.11 or later and the standard library, run
+\begin{verbatim}
+python -B review.py --compare
+python -I -S audit_two.py
+python -m unittest discover -s tests -v
+python verify.py
+\end{verbatim}
+The first command recomputes both certificates and Table~\ref{table:finite} before reading \texttt{results/review.json} for comparison. Omitting \texttt{--compare} prints the computed data. Use \texttt{--proof I} or \texttt{--proof II} for one calculation. The second command runs Proof II in isolation, even with only that script present. The final two commands include the wider research record. No optimizer, random seed or network access is required.
+
+\subsection{Arithmetic for Proof I}
+The functions \texttt{refine} and \texttt{record} in \texttt{transition.py} construct and test the trial periods and polygon. Intervals in \texttt{enclose.py} have mesh $1/U$, $U=2^{96}$. Products, divisions and integer square roots round outward. To take a logarithm, first reduce by powers of two to $1\le m\le2$. For $z=(m-1)/(m+1)$ use
+\[
+ 0\le \log m-2\sum_{j=0}^{35}\frac{z^{2j+1}}{2j+1}
+ \le \frac{2z^{73}}{73(1-z^2)}.
+\]
+The bound follows by summing a geometric majorant. For $|x|\le2$, \texttt{post.py} forms the Taylor sum for $\exp(|x|/16)$ through degree 20. The tail is bounded by the last included term since each subsequent ratio is at most $1/168$. Four squarings and, when needed, a reciprocal give the result.
+
+Start with the convex hull of the signed coordinate unit vectors. Adjoin images under upper-rounded maps inflated by $1+1024/U$, rounding to the nearest grid point and including its negative. Take the convex hull and repeat until unchanged, with a cap of 600 iterations. This only proposes vertices. The proof tests the uninflated upper maps on the final polygon. The record stores the integer vertices and multiplier parameters. The modules \texttt{angular.py} and \texttt{alignment.py} implement \eqref{cap} and \eqref{local}. A separate full scan in \texttt{review.py} checks the five losses against all vertex and edge pairs and verifies the four run residues.
+
+\subsection{Arithmetic for Proof II}
+The script \texttt{audit\_two.py} uses integer matrices, rational fractions and a different logarithm algorithm. Normalize a positive rational into $[1,2)$ by a power of two. Repeatedly square the mantissa and divide by two when its square is at least two. The decision bits give the binary expansion of the fractional logarithm by induction. Endpoints round outward on a $2^{-512}$ grid. A straddling comparison aborts. After 160 bits the enclosure has width $2^{-160}$.
+
+For the upper polygon use the seed $\pm(1,0)$ and the grid of mesh $1/S$ from Section~\ref{second}. Adjoin images with $1000/S$ added to each proposed scalar, truncate coordinates toward zero, and take the convex hull for up to 400 rounds. Verify the original rational maps against every facet. The other two polygons use lower scalars as described before Certificate~\ref{graph}. The output records the surviving windows, all direct exclusions, branching vertex, block conjugates and outward bounds.
+
+\subsection{Checks on the proof calculations}
+The shorter anchor $C$ failed the proposed $10^{-25}$ accuracy test, with error bound about $3.57\cdot10^{-10}$. For $CE$ the bound is below $3.42\cdot10^{-25}$ at the adopted tolerance $10^{-19}$. Rounding both trial upper scalars down to 15 decimal places yields a different 256-vertex polygon and rate width about $2.10\cdot10^{-15}$. It still certifies \eqref{uv}. All subsequent exclusions use only that rectangle.
+
+An additional test of \eqref{exclude} on the eight central signs of the hypothetical misalignments in Lemma~\ref{align} gives upper bounds $0.977521$ for \texttt{+++--+++} and $0.999818$ for \texttt{-++--++-}. Neither mixed endpoint choice is excluded by this test. The tests also compare physical and signed traces on all 510 nonempty words through length eight and five longer inputs, and check trace valuations for all 126 nonempty block words through length six. These checks are supplementary. The all-length conclusions use the analytic arguments above.
+
+\paragraph{Availability and provenance.}
+The accompanying archive provides the calculation and source files. OpenAI Codex generated the mathematical arguments, software, tests, figures and manuscript under human direction. The two calculations share a model and research history. Neither independent human review nor experimental validation has taken place. The software verifies finite statements. The limiting arguments require mathematical review, and priority remains open.

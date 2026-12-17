@@ -1,0 +1,184 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.16in,right=1.16in,top=1.04in,bottom=1in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,graphicx,xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\definecolor{ink}{HTML}{172D40}
+\definecolor{deep}{HTML}{155974}
+\usepackage[colorlinks=true,allcolors=deep,pdfauthor={Anonymous},pdftitle={Forced aperiodicity in a two-wavelength dielectric mirror},pdfdisplaydoctitle=true]{hyperref}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}FORCED APERIODICITY IN A TWO-WAVELENGTH MIRROR}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex plus -.6ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.0ex plus -.5ex minus -.2ex}{.8ex plus .1ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{certificate}[theorem]{Certificate}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Nor}[1]{\left\lVert #1\right\rVert}
+\newcommand{\word}[1]{\text{\ttfamily #1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\proj}{\mathbb{P}^1(\R)}
+\newcommand{\linkdoi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\eqtag}[1]{\eqref{#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.08}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{21}{24}\selectfont\bfseries\color{ink}Forced aperiodicity in a two-wavelength\\[2pt]dielectric mirror\par}
+\vspace{8pt}
+{\small\sffamily Anonymous manuscript for review}
+\end{center}
+\begin{abstract}
+\noindent
+We consider a binary mirror at normal incidence with refractive indices in the ratio two. Each cell has optical thickness $\lambda/4$. We maximize the smaller attenuation exponent at $\lambda$ and $2\lambda$ over all layer orders. We prove that the optimum requires aperiodicity. Even a fixed finite set of periodic stacks used in long runs with a vanishing density of joins falls strictly short. A rotation coding attains the optimum with bounded additive error in both exponents. The normalized rate is irrational and lies within $3\cdot10^{-34}$ of $0.389980011614368031238240801223023631$. We give two computer-assisted proofs. One uses a projective circle map and a forced coincidence of two cuts. The other excludes thirteen finite sign patterns, reduces the problem to balanced orderings of blocks of lengths 29 and 33, and rules out every rational block frequency by a trace congruence. Both calculations can be repeated with integer and rational arithmetic.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Dielectric multilayers, transfer matrices, extremal norms, rotation coding, Sturmian sequences, computer-assisted proof.}
+
+\section{The optical question}\label{intro}
+At the design wavelength of a quarter-wave mirror, alternating high and low indices give rapid attenuation. Doubling the wavelength changes every phase from $\pi/2$ to $\pi/4$. For the contrast studied here, the alternating stack then has zero limiting attenuation per cell. Can another repeating unit cell maximize the worse of the two rates?
+
+We answer this question for ideal planar layers with no absorption, dispersion or magnetic response. Let $H>L>0$ denote the indices, with $H/L=2$ exactly. Incident and substrate indices are any fixed positive constants. A letter of index $b$ costs one cell and has physical thickness $\lambda/(4b)$. Identical adjacent cells can be deposited together but retain their full cost. A word starts at the substrate. Write $R_1,R_2$ for the power reflectances at $\lambda,2\lambda$ and put
+\begin{equation}\label{eq:rate}
+ h=\tfrac12\log 2,\qquad x_j=\atanh\sqrt{R_j},\qquad
+ t_n=\max_{|w|=n}\frac{\min(x_1(w),x_2(w))}{nh}.
+\end{equation}
+All unmarked logarithms are natural. Since $1-R_j=\operatorname{sech}^2 x_j$, the best exponent per cell for the larger of the two power transmissions is $2h\lim t_n$. The logarithmic objective distinguishes stacks whose reflectances both approach one.
+
+\begin{theorem}\label{thm}
+The limit $t=\lim_{n\to\infty}t_n$ exists. It is irrational and satisfies
+\begin{equation}\label{ratebox}
+\begin{aligned}
+t &\ge 0.389980011614368031238240801223023631,\\
+ t &\le 0.389980011614368031238240801223023865 .
+\end{aligned}
+\end{equation}
+Set $f=(1+t)/2$ and $\omega=(3+t)/14$. For any initial phase $\theta$, take
+\begin{equation}\label{code}
+s_i=\begin{cases}+1,&\fr{\theta+i\omega}<f,\\-1,&\text{otherwise},\end{cases}
+\quad i=0,1,\ldots,\qquad
+\text{cell }i=\begin{cases}H,&(-1)^i s_i=1,\\L,&(-1)^i s_i=-1.\end{cases}
+\end{equation}
+Here braces denote fractional part. Each prefix satisfies $x_j=nht+O(1)$ for both $j$, uniformly in phase. No periodic material word attains $t$. More generally, no family formed from a fixed finite list of periods in runs with $o(n)$ joins attains $t$, even allowing $o(n)$ additional cells.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.96\linewidth]{coding.pdf}
+\caption{Coding at phase zero. The upper numbers mark the positions of cells 0 through 7 on a circle cut open at zero. Cell 7 lands exactly at $f$ and is assigned minus. The lower rows show the first 16 equal-cost cells. The sign convention reverses at each cell.}\label{fig:code}
+\end{figure}
+
+For instance, the first 32 physical cells at phase zero are
+\begin{center}
+\texttt{HLHHLLHHLLHLLLHLLLHLLLHLLLHLLLHL}.
+\end{center}
+The identity $7\omega=1+f$ permits exact decoding by a difference of floors. Rounding $\omega$ to a fixed decimal instead would eventually give a periodic code. We distinguish asymptotic optimality from maximizing the reflectance of a finite prefix in Section~\ref{finite}.
+
+\subsection{Relation to earlier work}
+Transfer matrices for stratified media and synthesis with equal optical thickness have a long history \cite{byrnes,thelen}. Nonperiodic dual-band mirrors have been designed and fabricated \cite{wang}. Global optimization methods also address finite multiwavelength designs with layer thickness and material choices \cite{tuncer}. The issue here is necessity of aperiodic order over the full binary language at fixed optical cost.
+
+Periodic nonattainment is known for joint spectral radii \cite{hare,jenkinson}. Extremal trajectories and circle maps occur in Kozyakin's work \cite{kozyakin,nonsturm}, and joint spectra describe simultaneous growth problems \cite{joint}. Invariant polytopes are an established tool for bounding growth \cite{polytope}. Gao's theorem on balanced pairs \cite{gao} applies to the \emph{block} matrices in our second proof. We give the applicability check in Section~\ref{gao}. Two additional issues are decisive here. One must reduce the original optical generators to those blocks and show that the frequency selected by the two optical constraints is irrational. The rational entries of our unweighted matrices do not imply rationality of the optimal supporting weights. Thus this result leaves open the separate finiteness question for rational matrix pairs.
+
+\subsection{Organization of the proofs}
+Section~\ref{common} gives a shared optical reduction and stationary upper problem. Section~\ref{first} proves qualitative nonattainment and constructs an optimal rotation directly, with a rate interval of width below $10^{-17}$. Section~\ref{second} derives these conclusions again without the projective coding argument and supplies the sharper bound \eqref{ratebox}. Each proof computes its own supporting interval. The implementations use different arithmetic, but they share the mathematical model, some trial words and the same research history.
+
+\clearpage
+\section{The common optimization problem}\label{common}
+\subsection{Signed transfer products}
+Normalize admittances by $\sqrt{HL}$ and write $a=\sqrt2$. A layer of normalized index $b\in\{a,a^{-1}\}$ and phase $\gamma$ has real characteristic matrix
+\[
+ M(b,\gamma)=\begin{pmatrix}\cos\gamma&\sin\gamma/b\\
+ -b\sin\gamma&\cos\gamma\end{pmatrix}.
+\]
+We multiply on the left when adding a layer on the incident side. For unit ports, matching the travelling waves gives $1-R=4/(\Nor{M_{\rm tot}}_F^2+2)$, with $F$ denoting the Frobenius norm. The two singular values are reciprocal, so $x=\log\Nor{M_{\rm tot}}_2$. For normalized incident and substrate admittances $u_i,u_s$, use $D_{u_i}M_{\rm tot}D_{u_s}^{-1}$ where $D_z=\operatorname{diag}(\sqrt z,1/\sqrt z)$. This changes $x$ by at most $(|\log u_i|+|\log u_s|)/2$.
+
+Let $J$ denote clockwise rotation by $\pi/2$. Write $M=(MJ^{-1})J$. Commuting the $J$'s to the right reciprocates alternate indices by conjugation. The signs of \eqref{code} are precisely the resulting material signs, up to a global exchange, itself an orthogonal conjugation. At the short wavelength the remaining factors are diagonal. At the long wavelength they are
+\begin{equation}\label{ours}
+ U_s=\frac1{\sqrt2}
+ \begin{pmatrix}a^{-s}&-1\\1&a^s\end{pmatrix},
+ \qquad
+ \operatorname{diag}(a,1)U_s\operatorname{diag}(a^{-1},1)=F_s/2,
+\end{equation}
+where
+\[
+ P=F_+=\begin{pmatrix}1&-2\\1&2\end{pmatrix},\qquad
+ D=F_-=\begin{pmatrix}2&-2\\1&1\end{pmatrix}.
+\]
+For signs $w=s_0\ldots s_{n-1}$ let $d(w)=\sum s_i$ and $F_w=F_{s_{n-1}}\cdots F_{s_0}$. Thus
+\begin{equation}\label{reduce}
+ x_1=h|d(w)|+O(1),\qquad x_2=\log\Nor{F_w/2^n}_2+O(1).
+\end{equation}
+The errors are independent of $n$ and the word. We may orient each word globally so $d(w)\ge0$. For pure alternation all signs coincide, and $P/2$ has determinant one and trace $3/2$, hence bounded powers.
+
+\subsection{Stationary laws and supporting weights}\label{support}
+Consider shift-invariant probability laws on bi-infinite paths of signs and lines $z_i\in\proj$ with $z_{i+1}=F_{s_i}z_i$ projectively. For a unit representative $v_i$ of the incoming line let
+\[
+ g_i=h^{-1}\log\Nor{F_{s_i}v_i/2}_2,\qquad
+ \mathcal K=\{(\E s_i,\E g_i)\},\qquad
+ \tau=\max_{(x,y)\in\mathcal K}\min(x,y).
+\]
+The braces range over all such laws. The path space is compact and the compatibility conditions are closed. The gains are continuous, so $\mathcal K$ is compact and convex. Limits of empirical laws along finite paths are stationary, since the two ends contribute vanishing mass. Each finite word extends in both directions by invertibility. Using maximizing input singular vectors in \eqref{reduce} gives $\limsup t_n\le\tau$. We will exhibit words attaining $\tau$.
+
+For a hyperbolic period $w$ of length $n$, its expanding line yields the point
+\begin{equation}\label{period}
+ x=d(w)/n,\qquad y=\frac{\log \rho(F_w/2^n)}{nh},
+\end{equation}
+where $\rho$ is spectral radius. If two points $(x,y),(X,Y)$ have $x<y$, $X>Y$, $x<X$ and $y>Y$, the diagonal interpolation is a lower bound for $\tau$. The weight of the first point is $(X-Y)/(X-Y+y-x)$.
+
+Both computations below verify $0.38<\tau<0.40$. Separation from the open quadrant $(\tau,\infty)^2$ gives a nonnegative supporting normal. Its second component is positive since a constant plus path admits a stationary law with first coordinate one. Normalize to obtain
+\begin{equation}\label{dual}
+ y+\mu x\le\beta=(1+\mu)\tau,\qquad \mu\ge0 .
+\end{equation}
+There is equality at every optimum. For $\tau\le t_+<X$ and $x<\tau$, two periodic lower estimates $y_-,Y_-$ give
+\begin{equation}\label{mu}
+  \frac{y_- -t_+}{t_+-x}\le\mu\le\frac{t_+-Y_-}{X-t_+}.
+\end{equation}
+Each proof verifies $0<\mu<0.30$. Hence an optimal law has both means equal to $\tau$. Put
+\begin{equation}\label{weight}
+ V_s=e^{h(\mu s-\beta)}F_s/2,\qquad V_+=uP,\quad V_-=vD .
+\end{equation}
+A fixed change of coordinates adds a bounded difference of endpoint potentials to each accumulated log gain. Thus the stationary objective and support are unchanged in the $U_s$ coordinates.
+
+\begin{lemma}\label{norm}
+Products of $V_+,V_-$ are uniformly bounded. There is a norm $N$ in which both maps are nonexpanding. It may also be chosen so that $\max_s N(V_sz)=N(z)$ for every vector $z$. For either choice, every optimizing stationary path preserves the norm at each step almost surely.
+\end{lemma}
+\begin{proof}
+The maximum stationary log gain in the weighted system is zero. For Euclidean unit vectors $z,w$, one of $K=I,uP$ has $|w^TKz|\ge c>0$ uniformly. Indeed $\det[z,Pz]=z_1^2+z_1z_2+2z_2^2\ge1/2$, and compactness applies. Using an output and an input singular vector, any two products can therefore be joined by at most one letter with norm at least $c$ times the product of their norms. Repeatedly joining a word of norm $>1/c$ would give positive exponential growth and, by empirical limits, positive stationary gain. This proves boundedness.
+
+The supremum of output lengths over all products including identity is a nonexpanding norm. For the equality property take instead
+\[
+ N(z)=\limsup_{n\to\infty}\max_{|w|=n}\Nor{V_w z}_2 .
+\]
+This finite seminorm is nonzero. The largest product norm at each length is at least one by integrating the gain of an optimal law, so one coordinate vector has nonvanishing limsup. The recursion commutes with a finite maximum and limsup. The kernel is invariant and $P$ has no real invariant line. Thus $N$ is a norm. The one-step log gain in either norm differs from Euclidean log gain by a bounded coboundary. Its mean is zero and it is nonpositive, so equality holds almost surely at all steps.
+\end{proof}
+
+Call a compatible path with equality at every step \emph{calibrated}. Such paths form a closed set, and each of their factors has weighted operator norm one. On any calibrated factor of length $n$ we have
+\begin{equation}\label{attain}
+ x_2=h(n\beta-\mu d(w))+O(1).
+\end{equation}
+It suffices to construct signs with calibrated factors and $d(w)=n\tau+O(1)$. Conversely, every stationary empirical limit of an asymptotically optimal oriented family is supported on calibrated paths. A family formed from finitely many periodic words as in Theorem~\ref{thm} has symbolic limits supported on finitely many periodic orbits. Indeed the fraction of fixed windows meeting a join or an extra cell tends to zero. Doubling odd material periods and allowing both global orientations preserves finiteness.
+
+\input{rotation}
+\input{blocks}
+\input{checks}
+\input{refs}
+\end{document}

@@ -1,0 +1,156 @@
+\section{Proof I. Rotation and alignment of the cuts}\label{first}
+
+\subsection{A supporting interval from two trial periods}
+Throughout the paper define the following \emph{signed} words, with juxtaposition in reading order,
+\begin{equation}\label{alphabet}
+ Q=\word{+++-},\quad T=\word{-++--},\quad
+ A=Q^6T,\quad B=Q^7T,\quad C=ABB,\quad E=ABBB .
+\end{equation}
+The lengths of $A,B,C,E$ are $29,33,95,128$. We start with $C,E$ only as trial periods. No assertion about the structure of the maximizing words enters their choice.
+
+\begin{certificate}\label{firstbox}
+In the order $C,E$, the points \eqref{period} bracket the diagonal with descending slope. The stationary optimum and all its supporting slopes satisfy
+\[
+\begin{aligned}
+0.389980011614368031238&\le\tau\le0.389980011614368038953,\\
+0.296359663503336169168&\le\mu\le0.296359663503371423396 .
+\end{aligned}
+\]
+\end{certificate}
+\begin{proof}
+Let $\alpha=(y-Y)/(X-x)$ and $b=y+\alpha x$ for these points. The interpolation gives $\tau\ge b/(1+\alpha)$. For $\widehat b=b+10^{-17}$ the maps
+\begin{equation}\label{approx}
+ \widehat V_s=\exp(h(\alpha s-\widehat b))F_s/2
+\end{equation}
+preserve a centrally symmetric 266-vertex polygon containing the origin in its interior. The finite test rounds each positive scalar upward and checks every vertex image against every edge by integer cross products. The true images lie on the segments from zero to the tested ones. This gives $y'+\alpha x'\le\widehat b$ for every stationary pair $(x',y')$ by boundedness of products. The upper bound is $\widehat b/(1+\alpha)$, and \eqref{mu} gives the slope interval. Section~\ref{replay} specifies the arithmetic and files for each certificate.
+\end{proof}
+
+\subsection{Why calibrated trajectories have a rotation code}
+In the $U_s$ coordinates choose the equality norm of Lemma~\ref{norm}. Since $U_-=U_+^{-T}$, the two polar decompositions share a rotation and have inverse positive factors. Diagonalize the latter in a positively oriented orthonormal frame. Directly from the trace, skew part and Frobenius norm of \eqref{ours},
+\[
+ U_s=\mathcal R_\varphi\operatorname{diag}(e^{s b_*},e^{-s b_*}),
+ \quad \tan\varphi=1/\cosh h,\qquad \sinh b_*=\sinh h/\sqrt2 ,
+\]
+with $0<\varphi<\pi/4$. Convexity of $\sinh$ gives $b_*\ge h/\sqrt2>\mu h$.
+
+\begin{lemma}\label{switch}
+The maximizing sign in the equality norm changes at exactly two lines. The inverse of the resulting projective relation on its image extends to a continuous nondecreasing circle map of degree one.
+\end{lemma}
+\begin{proof}
+Use a vector $(1,\pm t')$ with $t'>0$ on each slope half-axis. Set $H_0(u)=N(\mathcal R_\varphi(1,\pm u)^T)$, a positive convex function. The weighted norms tie exactly when
+\[
+ H_0(v)=c H_0(kv),\quad v=e^{2b_*}t',\quad
+ c=e^{2(b_*+\mu h)}>1,\quad k=e^{-4b_*},\quad ck<1 .
+\]
+The difference is negative at zero and positive at infinity by homogeneity. At a zero $v$ the secant slope from $kv$ to $v$ is positive. For $w>v$ the slope from $v$ to $w$ is positive and at least that from $kv$ to $kw$ by convexity. Since $ck<1$, the difference is strictly positive at $w$. There is one tie on each half-axis. The plus arc contains the horizontal line.
+
+Measure angles in half turns. Each increasing lift first scales the tangent by $e^{-2s b_*}$ within its quadrant and then adds $\varphi/\pi$. In the first quadrant, changing from plus to minus jumps upward. In the second, changing back jumps upward as well. The selected lift increases by one over a full projective period. Its images are disjoint except for the ordinary continuation within a branch. At a tie retain both endpoints of the jump. Fill each gap in the inverse by the constant switching line. This gives the required continuous lift $G$ with $G(x+1)=G(x)+1$.
+\end{proof}
+
+\begin{lemma}\label{codelemma}
+There is a common step $0\le\omega\le1/2$ for calibrated paths. Under an optimal stationary law the signs have the distribution of
+\begin{equation}\label{uniform}
+ s_i=+1\ \Longleftrightarrow\ \fr{\theta+i\omega}<f,\qquad
+ f=(1+\tau)/2,\qquad \theta\text{ uniform on }[0,1).
+\end{equation}
+In particular if $\omega=m/n$ in lowest terms and $nf$ is an integer, the signs are periodic with a single cyclic word of length $n$ almost surely.
+\end{lemma}
+\begin{proof}
+The maximum and minimum of $G^j(x)-x$ differ by at most one by monotonicity and unit equivariance. They are subadditive and superadditive, respectively, in $j$. After division by $j$ they have a common limit, denoted $-\omega$. Since $G(z_{i+1})=z_i$ in lifted coordinates, all compatible forward paths have mean advance $\omega$. At any half-integer $l/2$ both forward lifts take the value $l/2+\varphi/\pi$. Thus the half-unit interval index can increase by at most one per step and cannot decrease.
+
+Suppose $\omega=m/n$. The lift $G^n+m$ has a fixed point, since otherwise its displacement has a strict uniform sign. On any complementary interval of the fixed set, iterates move monotonically to an endpoint. Recurrence confines every stationary law to the fixed set. On it $G$ permutes orbits of exact period $n$ and forward steps advance $m$ slots in cyclic order. The sign at a periodic tie is determined by the next orbit point, since the inverse on this set is a permutation and the branch images at the tie differ.
+
+Two distinct periodic orbits interlace. On their finite union the inverse preserves cyclic order bijectively and permutes transitively the gaps between consecutive points of the first orbit. Each gap therefore contains one point of the second. The plus labels form a contiguous cyclic interval on this union, even when the end slots are ties. Hence possible plus counts differ by at most one. On an orbit each starting position is equally likely. The mean count $nf$ fixes the weights on the two counts $\fl{nf},\fl{nf}+1$ and gives just one count if integral. This is exactly the uniform-phase law of \eqref{uniform}, by translating a grid of $n$ equally spaced points through an interval of length $f$.
+
+For irrational $\omega$ the stationary directional marginal $\nu$ is invariant for $G$ and nonatomic. An atom would force a periodic orbit by recurrence. Its cumulative distribution defines a continuous nondecreasing degree-one lift $H$. For $x<y<x+1$ the inverse image of the oriented interval from $Gx$ to $Gy$ differs from $[x,y]$ only by endpoint fibers of zero mass, interpreting a full turn by its lift. Each such fiber has zero mass by invariance and absence of atoms. Consequently $H(Gx)-H(x)$ is constant, and iteration gives the constant $-\omega$. The coordinate $H$ sends $\nu$ to uniform measure. The plus arc has mass $f$ and becomes an interval of length $f$, up to endpoints of zero probability. Translate its beginning to zero to obtain \eqref{uniform}.
+\end{proof}
+
+\subsection{Locating the step using short factors}
+Let $\widehat N$ be the gauge of the trial polygon in Certificate~\ref{firstbox}. In that norm the one-step negative logarithm of the gain of \eqref{approx} is nonnegative. On an optimal stationary trajectory its mean is
+\[
+ \sigma=h\bigl(\widehat b-(1+\alpha)\tau\bigr)\in[0,h\,10^{-17}].
+\]
+For any sign word $w$ with $\Nor{\widehat V_w}_{\widehat N}\le1-d_w$, $d_w>0$, integrate the loss over its length. Occurrences of $w$ lose at least $-\log(1-d_w)\ge d_w$. Therefore
+\begin{equation}\label{cap}
+ \Pr(w)\le |w|\sigma/d_w .
+\end{equation}
+
+\begin{certificate}\label{turnloc}
+The rotation step satisfies
+\[
+ 0.242141429401026111751\ \le\omega\le\
+ 0.242141429401047957055 .
+\]
+\end{certificate}
+\begin{proof}
+Table~\ref{losses} gives the five words, a choice of integer lifts $b_i$ and conservative displayed losses. To compute an operator norm, evaluate all edge functionals normalized to one on their edge, on all mapped vertices. Use the common upper scalar for the full word. The implementation uses the full rational bounds.
+\begin{table}[ht]
+\centering
+\caption{Five factors for the outer bound on the turn. Each digit in the middle column is one lift. Only a single phase component per word is needed.}\label{losses}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Factor & Lifts & Lower bound for $d_w$\\\midrule
+\texttt{-+-}&\texttt{011}&0.31436016\\
+\texttt{+-++-}&\texttt{00111}&0.06889757\\
+\texttt{++++}&\texttt{0000}&0.13669693\\
+\texttt{+++--+++}&\texttt{00000111}&0.02248000\\
+\texttt{-++--++-}&\texttt{01111222}&0.00018279\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Given $f_-\le f\le f_+$ from the rate bounds, let $[l_i,r_i)$ equal $[b_i,b_i+f_-)$ for plus and $[b_i+f_+,b_i+1)$ for minus. Every phase in $\bigcap_i[l_i-i\omega,r_i-i\omega)$ spells $w$. The zeroth interval confines it to $[0,1)$. If
+\[
+ r_j-j\omega-(l_i-i\omega)>|w|\sigma_{\rm upper}/d_w
+ \qquad\text{for all } i,j ,
+\]
+then \eqref{cap} fails. Each word thus deletes an open interval from $[0,1/2]$. Exact rational intersection and subtraction, retaining equality endpoints, leaves the stated enclosure.
+\end{proof}
+
+\subsection{The two cuts coincide after seven steps}
+A numerical enclosure alone cannot imply irrationality. We next obtain an equality by excluding even an arbitrarily small interval of phases.
+
+\begin{lemma}\label{align}
+The identity $7\omega=1+f$ holds.
+\end{lemma}
+\begin{proof}
+Use indices $-260,\ldots,267$ and let the phase at index zero be close to zero. At every $i$ except $0,7$ interval comparisons place $i\omega$ strictly between an integer and that integer plus $f_-$, or strictly between an integer plus $f_+$ and the next integer. All these signs are fixed on a neighborhood of zero. Also $1<7\omega<2$. If $7\omega-1<f$, small positive phases place plus at both undecided sites. If $7\omega-1>f$, small negative phases place minus at both. Either strict inequality would give a 528-letter factor of positive probability.
+
+We exclude both factors by replacing the two undecided signs by minus and plus in that order. In integer coordinates the equality norm $N$ of Lemma~\ref{norm} has eccentricity $K\le100$, where eccentricity is the maximum divided by the minimum on the Euclidean unit circle. Indeed $u>0.4$ follows from \eqref{weight} and Certificate~\ref{firstbox}. Express any unit vector in the basis $z,Pz$ with $\Nor z_2=1$. The determinant bound in Lemma~\ref{norm} and $\Nor P_2<4$ bound the coefficients by 8 and 2. Since $N(Pz)\le N(z)/u$, even $K=16$ suffices.
+
+Let $M$ be the original integer product and $M'$ its replacement. At an entry $i$ maximizing $|M_i|$, put
+\[
+ c=M'_i/M_i,\quad e=\max_j|M'_j-cM_j|/|M_i|,\qquad
+ g=\exp(h\mu\Delta d),
+\]
+where $\Delta d$ is the change in sign sum. If the source is calibrated, $\Nor{\xi M}_N=1$ for its positive weight $\xi$, and $\xi |M_i|\le K$. The replacement has weighted norm at least
+\begin{equation}\label{local}
+ \Nor{\xi g M'}_N\ge g(c-2K^2 e).
+\end{equation}
+This follows from the reverse triangle inequality and the Euclidean bound by twice the largest entry of a two-by-two error matrix. With $K=100$, integer cross products and the entire supporting interval, the right side exceeds one by more than $0.02299698$ for two pluses and $0.00018282$ for two minuses. This contradicts nonexpansion. A positive-probability word must occur on a calibrated path, so equality of the cuts follows.
+\end{proof}
+
+\subsection{Run arithmetic and completion of Proof I}\label{parity}
+Suppose $\omega=m/n$ in lowest terms. Then $nf=7m-n$ is integral. By Lemma~\ref{codelemma} the signs form a calibrated $n$-periodic orbit. Write $k=nf$ and $j=n-k$. Its sign mean is $\tau=(k-j)/n>0$. The weighted period product has norm at most one and every power preserves a vector norm, so its spectral radius is one. Removing the weights in \eqref{weight} gives $\rho(F_w/2^n)=2^{(k-j)/2}$. Determinant one then requires
+\begin{equation}\label{trace}
+ \tr F_w=\pm 2^{n/2}(2^k+2^j).
+\end{equation}
+This is irrational for odd $n$, whereas for even $n$ the exponent of two dividing the integer trace must be $n/2+j$.
+
+Both arcs are longer than the step. Visits to an arc of length $b$ come in runs of length $\fl{b/\omega}$ or $\lceil b/\omega\rceil$, by considering the overshoot at entry, which is less than one step. The bounds above give plus runs of length 2 or 3 and minus runs of length 1 or 2. There are $m$ runs of each sign, since each negative-to-positive crossing is a wrap. Conjugate by $W=\left(\begin{smallmatrix}0&2\\2&-1\end{smallmatrix}\right)$. For $i=2,3$ and $l=1,2$, direct multiplication gives integral matrices with
+\[
+ 2^{-1-l}W^{-1}D^l P^i W
+ \equiv
+ \begin{cases}
+ \left(\begin{smallmatrix}1&1\\0&0\end{smallmatrix}\right), & l=1,\\
+ \left(\begin{smallmatrix}0&0\\1&1\end{smallmatrix}\right), & l=2
+ \end{cases}
+ \pmod 2.
+\]
+Either residue times either residue equals the left one, of odd trace. Rotating the word to a run boundary preserves the trace. Its true valuation is therefore $m+j<n/2+j$, a contradiction. Thus $\omega$ and $\tau=14\omega-3$ are irrational.
+
+For an irrational turn every finite factor of the half-open coding has positive phase probability by right continuity. Hence every factor is calibrated on some path. For $z_i=\theta+i\omega$ the plus indicator is
+\begin{equation}\label{floor}
+ \mathbf 1_{\{s_i=+1\}}=\fl{z_i}-\fl{z_{i-7}}-1 .
+\end{equation}
+Summing leaves two end sums of at most seven fractional parts, so the number of pluses differs from $nf$ by at most seven. Equations \eqref{reduce} and \eqref{attain} give $x_j=nh\tau+O(1)$ and $t=\tau$. Every coded orbit has irrational sign mean and hence is aperiodic. Lemma~\ref{codelemma} and the empirical-limit argument after Lemma~\ref{norm} exclude finite menus of long periodic runs. This proves the qualitative claims.

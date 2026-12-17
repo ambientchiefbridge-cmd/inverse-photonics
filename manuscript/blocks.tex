@@ -1,0 +1,139 @@
+\section{Proof II. Reduction to two return words}\label{second}
+We start again from Section~\ref{common} and use the words in \eqref{alphabet} as trial inputs. No ordering of projective trajectories is assumed. The calculation first approximates the unit ball of an unknown norm from both sides. It then certifies that certain short words are strictly contracting in that norm.
+
+\subsection{A separate rate calculation}
+\begin{certificate}\label{secondbox}
+The value $\tau$ is in the interval \eqref{ratebox}. The scalars in \eqref{weight} satisfy
+\begin{equation}\label{uv}
+\begin{aligned}
+ u_L=0.46503224280 &<u<0.46503224282=u_H,\\
+ v_L=0.37867786277 &<v<0.37867786279=v_H .
+\end{aligned}
+\end{equation}
+\end{certificate}
+\begin{proof}
+Take the input periods $CCE$ and $CE$, of lengths 318 and 223. For a period of length $n$, the integer trace magnitude $q=|\tr F_w|$ gives the lower estimate
+\[
+ \rho(F_w/2^n)\ge
+ \frac{q+\fl{\sqrt{q^2-4^{n+1}}}}{2^{n+1}} .
+\]
+The two lower points calculated from \eqref{period} bracket the diagonal. Their interpolation gives the lower bound. For the upper bound use the exact rational proposals
+\[
+\begin{aligned}
+ u_0&=0.4650322428091312045395908415361865,\\
+ v_0&=0.3786778627770967925817618091994799 .
+\end{aligned}
+\]
+The maps $u_0P,v_0D$ send all vertices of a centrally symmetric 650-vertex polygon strictly inside it. Put $p_0=\log_2(2u_0)$, $q_0=\log_2(2v_0)$. Boundedness gives
+\[
+ y+(p_0-q_0)x\le -p_0-q_0\quad ((x,y)\in\mathcal K)
+ \quad\Longrightarrow\quad
+ \tau\le\frac{-p_0-q_0}{1+p_0-q_0}
+\]
+since $p_0>q_0$. Applying \eqref{mu} gives $0.29635<\mu<0.29637$. Using the unrounded enclosures in \eqref{weight} gives \eqref{uv}. The verifier compares logarithms at the proposed endpoints, avoiding the evaluation of fractional powers.
+\end{proof}
+
+\subsection{Enclosing the unknown extremal norm}
+Use any nonexpanding norm $N$ of Lemma~\ref{norm} in integer coordinates. Its eccentricity is at most 16, by expanding unit vectors in the basis $z,Pz$ for Euclidean unit $z$. Indeed $|\det[z,Pz]|\ge1/2$ and $\Nor{P}_2<4$, so the coefficients are bounded by 8 and 2. Now $N(Pz)\le N(z)/u$ and $u>0.4$. Write $\mathbb B_N$ for its unit ball, $N^*$ for its dual norm and $L^\circ=\{x:\ell x\le1\ \forall\ell\in L\}$ for the polar of a covector set.
+
+\begin{lemma}\label{sandwich}
+Suppose symmetric polygons $K,L$ lie respectively in $(1+\varepsilon)\mathbb B_N$ and $(1+\varepsilon)\mathbb B_{N^*}$, with the origin in their interiors. For a word with $k$ plus and $j$ minus signs a sufficient condition for exclusion from every calibrated trajectory is
+\begin{equation}\label{exclude}
+ (1+\varepsilon)^2u_H^k v_H^j F_w L^\circ\ \subset\ \operatorname{int}K .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Polarity gives $\mathbb B_N\subset(1+\varepsilon)L^\circ$ while $K/(1+\varepsilon)\subset\mathbb B_N$. Thus \eqref{exclude} sends the unit ball strictly inside itself under the upper-weighted product. Decreasing to the actual scalars preserves strict inclusion.
+\end{proof}
+
+We construct these polygons without knowing $N$. Use grid spacing $1/S$ with $S=10^{48}$ and take $\varepsilon=10^{-19}$. Write $F_{CE}=\left(\begin{smallmatrix}a'&b'\\c'&d'\end{smallmatrix}\right)$ and let $g$ be the product of the \emph{lower} scalars in \eqref{uv} for $CE$. Form the column $z=(1,c'/a')^T$ and row $\ell=g(a',b')$, rounding each coordinate down to the grid. Rescale $N$ to make $N(z)=1$. Since $1\le\Nor z_2<\sqrt2$, the maximum of $N$ on the Euclidean unit circle is at most 16 and that of $N^*$ is at most $16\sqrt2$. Each rounding operation of at most one grid unit per component therefore costs less than $64/S$ in the relevant norm.
+
+Let $\Delta$ be the largest absolute entry of $gF_{CE}-z\ell$ after rounding. Both lower-scaled generators are nonexpanding, hence
+\[
+ N^*(\ell)=\Nor{z\ell}_N\le1+32\Delta .
+\]
+Here the factor 32 bounds the norm of a two-by-two error matrix by 16 times twice its largest absolute entry. The verifier checks $32\Delta+60\cdot64/S<\varepsilon$.
+
+Starting from $\pm z$ and $\pm\ell$, take up to 60 rounds of convex hull with the respective images under $u_LP,v_LD$ and their transposes, rounding image coordinates toward zero. Each step propagates the previous norm bound and adds at most $64/S$. This gives the required $K,L$, with 80 and 120 vertices. No invariance of either rounded hull is presumed.
+
+\subsection{A graph of admissible factors}
+\begin{certificate}\label{graph}
+Every bi-infinite calibrated sign path is a concatenation of $A$ and $B$ up to a shift.
+\end{certificate}
+\begin{proof}
+For an edge of $L$ with unscaled integer endpoints $(x,y),(z,w)$ in counterclockwise order the polar vertex is $S(w-y,x-z)/(xw-yz)$. The test \eqref{exclude} compares these vertices after mapping with the supporting inequalities of $K$ by integer cross multiplication. The code verifies all edge orientations, strict half-plane tests and central symmetries.
+
+Begin with the empty word and extend each surviving word by either sign. Discard the extension if its suffix of the preceding length has already been excluded. Otherwise test \eqref{exclude}. A failed inclusion retains a candidate. Since every factor of a calibrated word is itself calibrated, this recursion is exhaustive by induction. There are thirteen direct exclusions. In compact form they are
+\begin{align*}
+ &\word{-+-},\ \word{---},\ \word{++++},\ \word{+-++-},\ \word{-++-+},\
+ \word{--+++--},\ \word{+++--+++},\ \word{-++--++-},\\
+ &\word{--}\,Q^i\,\word{+++--}\quad(1\le i\le4),\qquad
+ \word{+-}\,Q^6\,\word{+}.
+\end{align*}
+There remain 34 length-27 windows. View each as a directed edge from its length-26 prefix to its length-26 suffix, labelled by its last sign. The verifier checks a unique branching vertex, that every other vertex reaches it in bounded time, and that its two first-return labels are
+\[
+ TQ^6,\qquad QTQ^6 .
+\]
+Moving the common final $Q^6$ to the beginning of the next return produces $Q^6T=A$ and $Q^7T=B$. This shows necessity of the two blocks, with no assumption that all their orderings work.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.9\linewidth]{returns.pdf}
+\caption{The 33-vertex overlap graph with nonbranching chains compressed. One choice reaches the merge in one edge, the other in five. The shared chain returns to the fork in 28 edges. Every edge appends one sign.}\label{fig:returns}
+\end{figure}
+
+\subsection{Why the blocks must be balanced}\label{balance}
+A family of binary sequences is balanced here if any two windows of the same number of blocks, including windows in different sequences, differ by at most one in their counts of $B$.
+
+\begin{lemma}\label{balancelemma}
+The calibrated block sequences form a balanced family with a common limiting frequency $p$ of $B$. In particular,
+\begin{equation}\label{bp}
+ \tau=\frac{11+2p}{29+4p},\qquad p=\frac{29\tau-11}{2-4\tau}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At a block boundary on a calibrated path transport a vector of $N$-norm one. A supporting covector of dual norm one can be transported backwards by the transposes. On finite segments choose one at the terminal vector and pull it back. Its value stays one and its norm cannot increase. Compactness on increasing segments supplies a coherent bi-infinite family.
+
+Both block matrices are strictly positive after a scalar sign change. For entries $(a',b',c',d')$ in row order, the projective maps on a vector slope $r$ and a covector slope $l$ are
+\[
+ R(r)=\frac{c'+d'r}{a'+b'r},\qquad L(l)=\frac{b'+d'l}{a'+c'l}.
+\]
+They increase strictly on the positive half-axis. The exact endpoint tests on
+$I_R=[0.5364,0.5366]$ and $I_L=[1.119,1.122]$ give
+\[
+ R_B(I_R)<R_A(I_R)\subset I_R,\qquad L_A(I_L)<L_B(I_L)\subset I_L,
+\]
+where both images in each comparison lie inside the indicated interval and $<$ means strict separation.
+
+To justify using these intervals, let $W$ be the weighted product of the last $k$ full blocks. It has $N$-operator norm one, entries of a common sign and determinant tending to zero uniformly since $4u_H^2,4v_H^2<1$. A fixed positive vector of slope in $I_R$ has output length bounded below, using $\Nor W_2\ge1/16$ and its largest entry. The calibrated output also has length bounded below by norm equivalence. The area of the two images tends to zero by the determinant formula, so their lines approach one another. The calibrated direction must be in the closed interval $I_R$. Transpose products from the future give the dual assertion for $I_L$.
+
+Compare any two cuts. The nearest unequal past block orders the two vector slopes, with $A$ giving the larger. The nearest unequal future block orders the covector slopes, with $A$ giving the smaller. This follows from strict separation and monotonicity through the intervening equal blocks. But duality with the unit normalizations requires
+\[
+ \frac{(1+l_1r_2)(1+l_2r_1)}{(1+l_1r_1)(1+l_2r_2)}\le1 .
+\]
+The numerator minus the denominator is $(l_1-l_2)(r_2-r_1)$. Hence successive nonzero differences of the two aligned $B$ indicators must alternate. Otherwise a cut between consecutive differences of the same sign yields a contradiction.
+
+Balance follows by summation. The maximum counts over windows of length $k$ are subadditive and the minima superadditive, with difference at most one. Their quotients by $k$ converge to a common $p$, and each count differs from $kp$ by at most one. The two blocks contribute (length, sign sum) equal to $(29,11)$ and $(33,13)$. Dividing and integrating the common limiting sign mean in an optimal stationary law proves \eqref{bp}.
+\end{proof}
+
+\subsection{Arithmetic obstruction for the return words}
+If $p=a_0/b_0$ is rational, the counts in $b_0$-block windows must all equal $a_0$ or take $a_0$ and one adjacent value. Their sliding average tends to $a_0$. Exceptional windows therefore have zero density and arbitrarily long stretches have constant count $a_0$. Consecutive equal counts force the letters $b_0$ blocks apart to agree. Shifting to the middle of these stretches and passing to a limit produces a calibrated periodic block sequence of frequency $p$.
+
+For a sign period of this sequence, let $n$ be its length and $k,j$ the plus and minus counts. Its mean is $\tau$. The weighted product has spectral radius one because all powers have norm one. Thus its unweighted determinant-one product has spectral radius $2^{(k-j)/2}$, requiring $\tr F_w=\pm2^{n/2}(2^k+2^j)$. Odd $n$ is impossible. With $Z=\left(\begin{smallmatrix}2&0\\1&2\end{smallmatrix}\right)$ direct multiplication gives
+\begin{align*}
+ 2^{-16}Z^{-1}F_AZ&=\begin{pmatrix}-415126&-297829\\-15178&-11051\end{pmatrix},\\
+ 2^{-18}Z^{-1}F_BZ&=\begin{pmatrix}2725350&1958333\\99322&71763\end{pmatrix}.
+\end{align*}
+Both reduce modulo two to the idempotent $\left(\begin{smallmatrix}0&1\\0&1\end{smallmatrix}\right)$ of odd trace. For $a_1,b_1$ copies of the two blocks the exact valuation of the integer trace is therefore $16a_1+18b_1$. The required value for even $n$ is $n/2+j=(29/2+9)a_1+(33/2+10)b_1$, strictly larger. This proves irrationality of $p$ and $\tau$.
+
+\subsection{Recovering the physical design}
+Every calibrated block path now has sign sum $n\tau+O(1)$ by balance, including the two incomplete end blocks. Equations \eqref{attain} and \eqref{reduce} prove attainment. No calibrated path has rational sign mean, so Section~\ref{support} excludes finite menus of periods.
+
+For clarity we derive the phase coding independently. For irrational $p$ every count in $j$ blocks is either $\fl{jp}$ or $\lceil jp\rceil$. In any finite block factor let $b_i$ denote the number of $B$'s in its first $i$ letters, $b_0=0$. The numbers $b_i-ip$ have range strictly less than one by subtracting two prefixes. Taking their maximum as $\eta$ gives $b_i=\fl{\eta+ip}$. Thus every calibrated block factor occurs in the mechanical coding of step $p$, with $B$ on $[1-p,1)$. Conversely every mechanical factor occurs with bounded gaps in every such coding. Its phase set contains an open interval by right continuity, and finitely many backward translates cover the circle by density and compactness. This property survives limits. Hence every mechanical block coding has all its finite factors on calibrated paths.
+
+Set $\delta=1/(29+4p)$, $\omega=(7+p)\delta$ and $f=(20+3p)\delta$. By \eqref{bp} these equal the parameters of Theorem~\ref{thm}. At phase $f+s\delta$, $0\le s<1$, the sign rotation starting two cells later spells $A$ if $s<1-p$, and $B$ otherwise. After the respective 29 or 33 steps the initial phase coordinate becomes $s+p$ modulo one. To verify the spelling, use units of $\delta$. The circumference, step and cut are $29+4p$, $7+p$ and $20+3p$. For each cell offset $i=2,\ldots,1+|w|$ subtract a fixed integer multiple of the circumference from $20+3p+s+i(7+p)$. Test the resulting value against the target half-open arc at both endpoints of the appropriate $s$ interval and both bounds on $p$. The tests are affine, with equality allowed at the excluded right endpoint. The verifier performs all these comparisons. The two possible displacements in the $s$ coordinate are $p$ and $p-1$.
+
+This yields a rotation coding attaining the optimum. By density of irrational rotation and right continuity, every finite factor for every phase occurs in it. The same calibrated bounds therefore hold at every phase. This completes the second proof of Theorem~\ref{thm}.
+
+\subsection{Scope of the connection to Sturmian theory}\label{gao}
+The block matrices satisfy Gao's co-parallel case \cite[Definition 1.1 and Theorem 1.1 in the preprint]{gao}. Indeed, remove a scalar sign and normalize each determinant to one. The attracting line has coordinates $(1/r,1)$ and the other line $(-l,1)$, since the latter annihilates the positive left eigenvector. Section~\ref{balance} gives $-l_B<-l_A<0<1/r_A<1/r_B$. The weighted block pair has joint spectral radius one by boundedness and existence of calibrated paths. Gao's theorem thus provides an alternative route to a unique Sturmian maximizing measure at the block level. It allows rational slopes with periodic support. The trace argument selects the irrational case here. The elementary pair has nonreal eigenvalues and lies outside this class. Indeed the sign coding contains both double plus and double minus, which rules out balance in the single-sign alphabet.
