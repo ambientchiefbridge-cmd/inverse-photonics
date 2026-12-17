@@ -6,7 +6,7 @@
 
 The key independent step is a reduction to two words of lengths 29 and 33. It uses an upper and a lower approximation to an unknown norm. It does not assume a circle ordering, the earlier rotation bounds, the all-contrast theorem, the 528-cell replacement argument or the earlier general parity lemma. The optical model, some trial words and the idea of supporting a two-coordinate optimum by a line are shared. The other proof treats a substantially broader range of ratios.
 
-[The verifier](audit_two.py) needs only Python's standard library. Copy that one file into an empty directory and run `python -I -S audit_two.py`. It reads no files. [Saved output](results/audit_two.json) includes all excluded words, surviving windows, both reduced matrices and outward decimal bounds. The proof below is necessary. Python does the finite arithmetic, not the arguments about stationary laws or limits.
+[The verifier](audit_two.py) needs only Python's standard library. Copy that one file into an empty directory and run `python -I -S audit_two.py`. It reads no files. [Saved output](results/audit_two.json) includes the three vertex lists, scales, exact margins, candidate words, surviving windows, both reduced matrices and outward decimal bounds. The proof below is necessary. Python does the finite arithmetic, not the arguments about stationary laws or limits.
 
 ## 1. Optical reduction and choice of objective
 
@@ -80,28 +80,35 @@ For Euclidean unit vectors $z,w$, expressing $w$ in the basis $z,Pz$ gives coeff
 
 The following calculation bounds the unknown unit ball on both sides. It does not assume the trial polygon of section 2 is the true unit ball.
 
-Use scale $S=10^{48}$ and error allowance $\varepsilon=10^{-19}$. Take $F_{CE}=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$, and $g$ equal to the product of the lower scalars for this word. Use $z=(1,c/a)$ and row $\ell=g(a,b)$, rounding down their coordinates to the grid of mesh $1/S$. Rescale the norm to $N(z)=1$. The verifier checks $1\le\|z\|_2<\sqrt2$. Both $N$ and its dual $N^*$ now cost less than $64/S$ for any rounding error of at most one grid unit in both coordinates, by the eccentricity bound.
+### Exact construction in version 1.1
 
-Let $\Delta$ be the largest entry error between $gF_{CE}$ and the rounded rank-one product $z\ell$. Since $g$ uses lower scalars, $\|gF_{CE}\|_N\le1$. Thus
+Take the 62-sign anchor $AB$ and put
 $$
-N^*(\ell)=\|z\ell\|_N\le1+32\Delta.
+F_{AB}=\begin{pmatrix}a&b\\ c&d\end{pmatrix},\qquad
+g=u_L^{43}v_L^{19},\qquad z=(a,c)^T,\qquad \ell=(g/a)(a,b).
 $$
-The factor 32 follows from the eccentricity bound and the Euclidean norm estimate by twice the largest entry. The test verifies $32\Delta+60\cdot64/S<\varepsilon$. The first trial using $C$ alone and tolerance $10^{-25}$ failed this accuracy test. The longer anchor and current tolerance are deliberate choices. The failed 95-letter error bound was about $3.57\times10^{-10}$ versus $3.42\times10^{-25}$ or less with 223 letters. Both estimates include the rounding allowance.
+Here $a\ne0$. Normalize $N(z)=1$. Subtracting $z\ell$ from $gF_{AB}$ leaves only its bottom-right entry, $g4^{62}/a$, by the determinant identity. Since the lower-scaled product is nonexpanding and the eccentricity is bounded by 16,
+$$
+N^*(\ell)=\|z\ell\|_N\le 1+\eta,\qquad
+\eta=16g4^{62}/|a|<1.30\times10^{-6}.
+$$
+The bound is an exact consequence of the chosen word and the supporting rectangle.
 
-Starting from $\pm z$ and $\pm\ell$, respectively, take at most 60 rounds of convex hull with images under the lower-scaled maps, transposed on the dual side. Round image coordinates toward zero. Each lower-scaled map is nonexpanding in its corresponding norm. The accumulated rounding allowance gives polygons $K,L$ with 80 and 120 vertices satisfying
-$$
-K\subset (1+\varepsilon)\mathbb B_N,\qquad
-L\subset (1+\varepsilon)\mathbb B_{N^*}.
-$$
-An early stop only means no additional rounds are needed. The calculation uses no invariance of the rounded polygons.
+Start with $\pm z$ and $\pm\ell$. At each round take the convex hull of the current points and both lower-scaled images, using transposes on the dual side. After 28 rounds the primal and dual polygons $K,L$ have 66 and 80 vertices. Convexity gives $K\subset\mathbb B_N$ and $L\subset(1+\eta)\mathbb B_{N^*}$ at every step. The integer lists use the unscaled seeds $(a,c)$ and $(a,b)$, raising the common denominator by a factor of $10^{11}$ per round. Multiply the final coordinates by $c_K=10^{-308}$ and $c_L=|g/a|10^{-308}$, respectively. There is no rounding in this step.
 
-For a word $w$ let $G$ be the product of the **upper** scalars. Exclude $w$ if
+For a word $w$ let $G$ be the product of its **upper** scalars. Exclude it if
 $$
-(1+\varepsilon)^2G F_w L^\circ\subset\operatorname{int} K.
+(1+\eta)G F_w L^\circ\subset\operatorname{int} K.
 $$
-Indeed $\mathbb B_N\subset(1+\varepsilon)L^\circ$ by polarity and $K/(1+\varepsilon)\subset\mathbb B_N$. The test gives strict contraction even before decreasing the scalar to its true value. For an edge with unscaled integer endpoints $(x,y),(z,w)$, the polar vertex is $S(w-y,x-z)/(xw-yz)$. The verifier checks all edge orientations, all primal inequalities and all dual vertices for every exclusion. Failed containment only keeps a candidate.
+Indeed $\mathbb B_N\subset(1+\eta)L^\circ$ by polarity. The test gives strict contraction even before decreasing the scalar to its true value. For a raw dual edge with integer endpoints $(x,y),(X,Y)$ the polar vertex is $(Y-y,x-X)/(c_L(xY-yX))$. The verifier tests every such vertex against every scaled primal edge. The largest upper ratio for the 13 words is below 0.999819. The saved record includes all 15 ratios, counting the two inconclusive mixed controls.
 
-Starting with the empty word, extend surviving words by each sign. A word whose suffix already failed cannot occur. Induction therefore covers every binary word, without enumerating all $2^{27}$. There are 13 direct exclusions and 34 remaining windows at length 27. The graph uses each window as an edge from its length-26 prefix to its length-26 suffix. There is one branching vertex, and every vertex must reach it in bounded time. The two first returns spell $TQ^6$ and $QTQ^6$. Moving the common final $Q^6$ to the start of the next return shows that **every bi-infinite calibrated sign path is a concatenation of $A,B$ up to shift**. This establishes necessity. It does not assert that arbitrary concatenations work.
+The 13 candidate words are explicit in the manuscript and in the verifier. Each exclusion must pass the rational test before use. Starting with the empty word, extend surviving words by each sign and discard any extension containing an excluded factor. Every avoiding word has an avoiding prefix, so induction covers all lengths through 27. There are 34 remaining windows at length 27. The graph uses each window as an edge from its length-26 prefix to its length-26 suffix. There is one branching vertex, and every vertex must reach it in bounded time. The two first returns spell $TQ^6$ and $QTQ^6$. Moving the common final $Q^6$ to the start of the next return shows that **every bi-infinite calibrated sign path is a concatenation of $A,B$ up to shift**. This establishes necessity. It does not assert that arbitrary concatenations work.
+
+### Sensitivity and previous construction
+
+The 62-sign exact construction proved only 9 of 13 exclusions at 20 rounds. It proved all 13 at 28 and 32 rounds. These overlapping trials do not establish a minimum depth. For a separate check of all eight anchor and depth choices see the [review guide](manuscript/README.md).
+
+The [version 1.0 rounded construction](https://github.com/ambientchiefbridge-cmd/inverse-photonics/blob/v1.0.0/AUDIT_TWO.md#4-excluding-13-blocks-by-two-polygons) is retained as a regression control. With mesh $10^{-48}$ and up to 60 rounds, the error charges for $C$ (95 signs) and $CE$ (223 signs) are about $3.57\times10^{-10}$ and $3.41\times10^{-25}$. Both fail at $10^{-25}$. Only $CE$ passes at $10^{-19}$. The 80- and 120-vertex control polygons produce the same excluded words, survivor counts and final windows. The 650-vertex rate bound in section 2 is a separate calculation used by both versions.
 
 ## 5. The order of the two blocks
 
@@ -173,12 +180,12 @@ The [earlier proof](ALIGNMENT.md) relies on its circular-order lemma, which foll
 
 For ratio 2, even the coarse bounds $0.24<\omega<0.243$ and $0.69<f<0.70$ suffice for the middle six signs near zero phase. Indices 1 and 2 are plus, 3 and 4 are minus, and 5 and 6 are plus again after one wrap. The former 528-cell hypothetical words therefore contain one of these cores at indices 260 through 267, zero based.
 
-| Choices at the two cuts | Core | Upper bound on normalized operator norm from section 4 |
-|---|---|---:|
-| Both plus | +++--+++ | < 0.977521 |
-| Both minus | -++--++- | < 0.999818 |
-| Plus then minus | +++--++- | Inconclusive |
-| Minus then plus | -++--+++ | Inconclusive |
+| Choices at the two cuts | Core | Exact construction, upper bound | Rounded control, upper bound |
+|---|---|---:|---:|
+| Both plus | +++--+++ | < 0.977522 | < 0.977521 |
+| Both minus | -++--++- | < 0.999819 | < 0.999818 |
+| Plus then minus | +++--++- | Inconclusive | Inconclusive |
+| Minus then plus | -++--+++ | Inconclusive | Inconclusive |
 
 These exact rational tests are in the regression suite. Both misaligned choices contract strictly. Neither mixed choice was eliminated by this test. The key contradiction in the original proof therefore follows even without its 528-letter gain estimate. Taking a tiny phase on the appropriate side of zero would give one forbidden core positive probability unless $7\omega=1+f$. The new graph proof in sections 4–7 additionally removes the need to assume any phase description at the outset.
 

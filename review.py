@@ -3,7 +3,7 @@
 python -B review.py                 recompute both proofs and finite illustration
 python -B review.py --proof I       recompute only the circle proof
 python -B review.py --proof II      recompute only the block proof
-python -B review.py --compare       also check the frozen review output
+python -B review.py --compare       also check the paper and frozen output
 """
 import argparse
 from fractions import Fraction as F
@@ -123,7 +123,18 @@ def compute(which):
         a, b = map(F, one[field])
         c, d = map(F, two[field])
         check(a <= c <= d <= b, "disjoint certificates: "+field)
-    return {"I": one, "II": two, "finite": finite(one["turn"])}
+    result = {"I": one, "II": two}
+    if which != "proofs":
+        result["finite"] = finite(one["turn"])
+    return result
+
+
+def compare(data):
+    from paper_checks import check_paper
+    check_paper(data)
+    reference = json.loads((Path(__file__).parent/"results"/"review.json").read_text("utf8"))
+    check(json.loads(json.dumps(data)) == {k: reference[k] for k in data}, "changed result")
+
 
 
 if __name__ == "__main__":
@@ -132,13 +143,11 @@ if __name__ == "__main__":
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
     data = compute(args.proof)
-    out = json.dumps(data, indent=2)
     if args.compare:
-        reference = json.loads((Path(__file__).parent/"results"/"review.json").read_text("utf8"))
-        check(json.loads(out) == {k: reference[k] for k in data}, "changed result")
+        compare(data)
         for k in ("I", "II"):
             if k in data:
                 print("Proof", k, "rate", *data[k]["rate"])
-        print("Recomputed output agrees with the selected reference sections.")
+        print("Paper displays, release files and selected reference sections verified.")
     else:
-        print(out)
+        print(json.dumps(data, indent=2))

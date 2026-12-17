@@ -37,40 +37,56 @@ since $p_0>q_0$. Applying \eqref{mu} gives $0.29635<\mu<0.29637$. Using the unro
 Use any nonexpanding norm $N$ of Lemma~\ref{norm} in integer coordinates. Its eccentricity is at most 16, by expanding unit vectors in the basis $z,Pz$ for Euclidean unit $z$. Indeed $|\det[z,Pz]|\ge1/2$ and $\Nor{P}_2<4$, so the coefficients are bounded by 8 and 2. Now $N(Pz)\le N(z)/u$ and $u>0.4$. Write $\mathbb B_N$ for its unit ball, $N^*$ for its dual norm and $L^\circ=\{x:\ell x\le1\ \forall\ell\in L\}$ for the polar of a covector set.
 
 \begin{lemma}\label{sandwich}
-Suppose symmetric polygons $K,L$ lie respectively in $(1+\varepsilon)\mathbb B_N$ and $(1+\varepsilon)\mathbb B_{N^*}$, with the origin in their interiors. For a word with $k$ plus and $j$ minus signs a sufficient condition for exclusion from every calibrated trajectory is
+Let $K\subset\mathbb B_N$ and $L\subset(1+\eta)\mathbb B_{N^*}$ be centrally symmetric polygons with the origin in their interiors, where $\eta\ge0$. For a word with $k$ plus and $j$ minus signs a sufficient condition for exclusion from every path calibrated in $N$ is
 \begin{equation}\label{exclude}
- (1+\varepsilon)^2u_H^k v_H^j F_w L^\circ\ \subset\ \operatorname{int}K .
+ (1+\eta)u_H^k v_H^j F_w L^\circ \subset \operatorname{int}K .
 \end{equation}
 \end{lemma}
 \begin{proof}
-Polarity gives $\mathbb B_N\subset(1+\varepsilon)L^\circ$ while $K/(1+\varepsilon)\subset\mathbb B_N$. Thus \eqref{exclude} sends the unit ball strictly inside itself under the upper-weighted product. Decreasing to the actual scalars preserves strict inclusion.
+Polarity gives $\mathbb B_N\subset(1+\eta)L^\circ$. Thus the upper-weighted product takes $\mathbb B_N$ strictly inside $K$, hence strictly inside $\mathbb B_N$. Decreasing to the true scalars preserves strict inclusion. A calibrated factor would have operator norm one.
 \end{proof}
 
-We construct these polygons without knowing $N$. Use grid spacing $1/S$ with $S=10^{48}$ and take $\varepsilon=10^{-19}$. Write $F_{CE}=\left(\begin{smallmatrix}a'&b'\\c'&d'\end{smallmatrix}\right)$ and let $g$ be the product of the \emph{lower} scalars in \eqref{uv} for $CE$. Form the column $z=(1,c'/a')^T$ and row $\ell=g(a',b')$, rounding each coordinate down to the grid. Rescale $N$ to make $N(z)=1$. Since $1\le\Nor z_2<\sqrt2$, the maximum of $N$ on the Euclidean unit circle is at most 16 and that of $N^*$ is at most $16\sqrt2$. Each rounding operation of at most one grid unit per component therefore costs less than $64/S$ in the relevant norm.
-
-Let $\Delta$ be the largest absolute entry of $gF_{CE}-z\ell$ after rounding. Both lower-scaled generators are nonexpanding, hence
+To construct $K,L$ use the 62-sign word $AB$. Set
 \[
- N^*(\ell)=\Nor{z\ell}_N\le1+32\Delta .
+ F_{AB}=\begin{pmatrix}a'&b'\\c'&d'\end{pmatrix},\qquad
+ g=u_L^{43}v_L^{19},\qquad z=(a',c')^T,\qquad
+ \ell=(g/a')(a',b').
 \]
-Here the factor 32 bounds the norm of a two-by-two error matrix by 16 times twice its largest absolute entry. The verifier checks $32\Delta+60\cdot64/S<\varepsilon$.
+The verifier checks $a'\ne0$. Normalize $N$ by $N(z)=1$. A rank-one subtraction leaves just one entry, exactly
+\[
+ gF_{AB}-z\ell=
+ \begin{pmatrix}0&0\\0&g4^{62}/a'\end{pmatrix}.
+\]
+The lower-scaled generators are nonexpanding. By the eccentricity bound and the triangle inequality,
+\[
+ N^*(\ell)=\Nor{z\ell}_N\le1+\eta,\qquad
+ \eta=16g4^{62}/|a'|<1.30\cdot10^{-6}.
+\]
+This error bound is derived from the determinant. There is no chosen tolerance.
 
-Starting from $\pm z$ and $\pm\ell$, take up to 60 rounds of convex hull with the respective images under $u_LP,v_LD$ and their transposes, rounding image coordinates toward zero. Each step propagates the previous norm bound and adds at most $64/S$. This gives the required $K,L$, with 80 and 120 vertices. No invariance of either rounded hull is presumed.
+Start with $\pm z$ and $\pm\ell$. At each round take the convex hull of the existing points and their images under $u_LP,v_LD$, using transposes on the dual side. Each step preserves the respective norm bounds by convexity. After 28 rounds the two hulls have 66 and 80 vertices. All coordinates are rational and no rounding is needed.
+
+For reproducibility, store integer points for both hulls. Start from the column $(a',c')^T$ and the row $(a',b')$, including negatives. At each round multiply retained coordinates by $10^{11}$ and apply the lower generators multiplied by $10^{11}$ to the previous coordinates to form the other points. Thus the final primal and dual lists must be scaled respectively by
+\[
+ c_K=10^{-308},\qquad c_L=|g/a'|10^{-308}.
+\]
+Central symmetry absorbs the sign of the row multiplier. Neither polygon needs to be invariant.
 
 \subsection{A graph of admissible factors}
 \begin{certificate}\label{graph}
 Every bi-infinite calibrated sign path is a concatenation of $A$ and $B$ up to a shift.
 \end{certificate}
 \begin{proof}
-For an edge of $L$ with unscaled integer endpoints $(x,y),(z,w)$ in counterclockwise order the polar vertex is $S(w-y,x-z)/(xw-yz)$. The test \eqref{exclude} compares these vertices after mapping with the supporting inequalities of $K$ by integer cross multiplication. The code verifies all edge orientations, strict half-plane tests and central symmetries.
+For an edge of the raw dual polygon with integer endpoints $(x,y),(z,w)$ in counterclockwise order, the corresponding vertex of $L^\circ$ is $(w-y,x-z)/(c_L(xw-yz))$. For each proposed exclusion the verifier applies the product in \eqref{exclude} to every polar vertex and compares it with every facet of $K$ by cross multiplication. The largest ratio to a facet bound over all thirteen words is below $0.999819$. The verifier also checks symmetry, orientation and strict support at all nonincident vertices.
 
-Begin with the empty word and extend each surviving word by either sign. Discard the extension if its suffix of the preceding length has already been excluded. Otherwise test \eqref{exclude}. A failed inclusion retains a candidate. Since every factor of a calibrated word is itself calibrated, this recursion is exhaustive by induction. There are thirteen direct exclusions. In compact form they are
+The thirteen words are explicit inputs, each verified separately. In compact form they are
 \begin{align*}
  &\word{-+-},\ \word{---},\ \word{++++},\ \word{+-++-},\ \word{-++-+},\
  \word{--+++--},\ \word{+++--+++},\ \word{-++--++-},\\
  &\word{--}\,Q^i\,\word{+++--}\quad(1\le i\le4),\qquad
  \word{+-}\,Q^6\,\word{+}.
 \end{align*}
-There remain 34 length-27 windows. View each as a directed edge from its length-26 prefix to its length-26 suffix, labelled by its last sign. The verifier checks a unique branching vertex, that every other vertex reaches it in bounded time, and that its two first-return labels are
+Starting from the empty word, append either sign and discard extensions containing a listed word. Every prefix of an avoiding word also avoids the list, so this enumerates all avoiding words at each length by induction. There remain 34 length-27 windows. View each as a directed edge from its length-26 prefix to its length-26 suffix, labelled by its last sign. The verifier checks a unique branching vertex, that every other vertex reaches it in bounded time, and that its two first-return labels are
 \[
  TQ^6,\qquad QTQ^6 .
 \]
@@ -117,7 +133,7 @@ Balance follows by summation. The maximum counts over windows of length $k$ are 
 \end{proof}
 
 \subsection{Arithmetic obstruction for the return words}
-If $p=a_0/b_0$ is rational, the counts in $b_0$-block windows must all equal $a_0$ or take $a_0$ and one adjacent value. Their sliding average tends to $a_0$. Exceptional windows therefore have zero density and arbitrarily long stretches have constant count $a_0$. Consecutive equal counts force the letters $b_0$ blocks apart to agree. Shifting to the middle of these stretches and passing to a limit produces a calibrated periodic block sequence of frequency $p$.
+If $p=a_0/b_0$ is rational, the counts in $b_0$-block windows must all equal $a_0$ or take $a_0$ and one adjacent value. Their sliding average tends to $a_0$. Exceptional windows therefore have zero density and arbitrarily long stretches have constant count $a_0$. Consecutive equal counts force the letters $b_0$ blocks apart to agree. Translate the full paths by the numbers of cells needed to put a central block boundary at zero, retaining boundary markers. A convergent subsequence yields a path with periodic block labels of frequency $p$. The equality condition is closed, so the limiting path is still calibrated.
 
 For a sign period of this sequence, let $n$ be its length and $k,j$ the plus and minus counts. Its mean is $\tau$. The weighted product has spectral radius one because all powers have norm one. Thus its unweighted determinant-one product has spectral radius $2^{(k-j)/2}$, requiring $\tr F_w=\pm2^{n/2}(2^k+2^j)$. Odd $n$ is impossible. With $Z=\left(\begin{smallmatrix}2&0\\1&2\end{smallmatrix}\right)$ direct multiplication gives
 \begin{align*}
@@ -127,9 +143,9 @@ For a sign period of this sequence, let $n$ be its length and $k,j$ the plus and
 Both reduce modulo two to the idempotent $\left(\begin{smallmatrix}0&1\\0&1\end{smallmatrix}\right)$ of odd trace. For $a_1,b_1$ copies of the two blocks the exact valuation of the integer trace is therefore $16a_1+18b_1$. The required value for even $n$ is $n/2+j=(29/2+9)a_1+(33/2+10)b_1$, strictly larger. This proves irrationality of $p$ and $\tau$.
 
 \subsection{Recovering the physical design}
-Every calibrated block path now has sign sum $n\tau+O(1)$ by balance, including the two incomplete end blocks. Equations \eqref{attain} and \eqref{reduce} prove attainment. No calibrated path has rational sign mean, so Section~\ref{support} excludes finite menus of periods.
+Every calibrated block path now has sign sum $n\tau+O(1)$ by balance, including the two incomplete end blocks. Equations \eqref{attain} and \eqref{reduce} prove attainment. No calibrated path has rational sign mean. By the lift in Section~\ref{support}, a finite menu attaining $\tau$ would give a calibrated path with periodic signs, a contradiction.
 
-For clarity we derive the phase coding independently. For irrational $p$ every count in $j$ blocks is either $\fl{jp}$ or $\lceil jp\rceil$. In any finite block factor let $b_i$ denote the number of $B$'s in its first $i$ letters, $b_0=0$. The numbers $b_i-ip$ have range strictly less than one by subtracting two prefixes. Taking their maximum as $\eta$ gives $b_i=\fl{\eta+ip}$. Thus every calibrated block factor occurs in the mechanical coding of step $p$, with $B$ on $[1-p,1)$. Conversely every mechanical factor occurs with bounded gaps in every such coding. Its phase set contains an open interval by right continuity, and finitely many backward translates cover the circle by density and compactness. This property survives limits. Hence every mechanical block coding has all its finite factors on calibrated paths.
+For clarity we derive the phase coding independently. For irrational $p$ every count in $j$ blocks is either $\fl{jp}$ or $\lceil jp\rceil$. In any finite block factor let $b_i$ denote the number of $B$'s in its first $i$ letters, $b_0=0$. The numbers $b_i-ip$ have range strictly less than one by subtracting two prefixes. Taking their maximum as $\eta$ gives $b_i=\fl{\eta+ip}$. Thus every calibrated block factor occurs in the mechanical coding of step $p$, with $B$ on $[1-p,1)$. Conversely every mechanical factor occurs with bounded gaps in every such coding. Its phase set contains an open interval by right continuity, and finitely many backward translates cover the circle by density and compactness. For each mechanical factor there is therefore a length such that every mechanical window of that length contains it. Every calibrated block window of that length has a mechanical realization by the prefix argument. It too contains the chosen factor. Thus all mechanical factors occur on calibrated paths.
 
 Set $\delta=1/(29+4p)$, $\omega=(7+p)\delta$ and $f=(20+3p)\delta$. By \eqref{bp} these equal the parameters of Theorem~\ref{thm}. At phase $f+s\delta$, $0\le s<1$, the sign rotation starting two cells later spells $A$ if $s<1-p$, and $B$ otherwise. After the respective 29 or 33 steps the initial phase coordinate becomes $s+p$ modulo one. To verify the spelling, use units of $\delta$. The circumference, step and cut are $29+4p$, $7+p$ and $20+3p$. For each cell offset $i=2,\ldots,1+|w|$ subtract a fixed integer multiple of the circumference from $20+3p+s+i(7+p)$. Test the resulting value against the target half-open arc at both endpoints of the appropriate $s$ interval and both bounds on $p$. The tests are affine, with equality allowed at the excluded right endpoint. The verifier performs all these comparisons. The two possible displacements in the $s$ coordinate are $p$ and $p-1$.
 

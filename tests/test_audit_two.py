@@ -145,6 +145,57 @@ class SeparateProof(unittest.TestCase):
             else:
                 self.assertGreaterEqual(g*top, 1)
 
+    def test_exact_anchor_and_tightest_exclusion(self):
+        info=read("audit_two.json")
+        w=info["exclusion_witness"]
+        self.assertEqual(info["vertices"],[650,66,80])
+        self.assertEqual((w["anchor"],w["depth"]),(proof.A+proof.B,28))
+        self.assertEqual(F(w["primal_scale"]),F(1,10**308))
+        self.assertLess(F(w["eta"]),F(13,10**7))
+        bounds={s:F(x) for s,x in w["ratios"].items()}
+        self.assertEqual(set(bounds),set(info["excluded"])|set(proof.MIXED))
+        worst=max(info["excluded"],key=bounds.get)
+        self.assertEqual(worst,"-++--++-")
+        self.assertTrue(F("0.9998186") < bounds[worst] < F("0.999819"))
+        self.assertTrue(all(bounds[s]>=1 for s in proof.MIXED))
+        upper=info["upper_witness"]
+        self.assertEqual(len(upper["polygon"]),650)
+        for value in upper["relative_slack"]:
+            self.assertTrue(F(2,10**45)<F(value)<F(3,10**45))
+
+    def test_insufficient_depth_and_invalid_scales(self):
+        with patch.object(proof,"DEPTH",20):
+            ratios=proof.exclusion_bounds(proof.ANCHOR,proof.DEPTH)
+            self.assertEqual(sum(ratios[s]<1 for s in proof.PATTERNS),9)
+            with self.assertRaises(ArithmeticError):
+                proof.certify_exclusions({})
+        with patch.object(proof,"UL",proof.UL+1):
+            with self.assertRaisesRegex(ArithmeticError,"scalar grid"):
+                proof.exclusion_bounds(proof.ANCHOR,proof.DEPTH)
+        with patch.object(proof,"UL",46503224281*10**37):
+            with self.assertRaisesRegex(ArithmeticError,"scalar bounds"):
+                proof.rates()
+
+    def test_rounded_control_and_failed_tolerances(self):
+        c,e=proof.A+2*proof.B,proof.A+3*proof.B
+        for w in (c,c+e):
+            _,_,charge=proof.rounded_anchor(w)
+            self.assertGreater(charge,F(1,10**25))
+            self.assertEqual(charge<F(1,10**19),w==c+e)
+        primal,dual=proof.sandwiched()
+        self.assertEqual((len(primal),len(dual)),(80,120))
+        live,removed,counts=proof.windows(primal,dual)
+        data=read("audit_two.json")
+        self.assertEqual((live,removed,counts),(data["windows"],data["excluded"],data["surviving_counts"]))
+
+    def test_wrong_sign_rule_and_missing_pattern(self):
+        with patch.object(proof,"PATTERNS",proof.PATTERNS[:-1]):
+            with self.assertRaises(ArithmeticError):
+                proof.certify_exclusions({})
+        with patch.object(proof,"PATTERNS",proof.PATTERNS[:-1]+(proof.MIXED[0],)):
+            with self.assertRaisesRegex(ArithmeticError,"unproved exclusion"):
+                proof.certify_exclusions({})
+
     def test_search_denominators(self):
         with (ROOT/"results"/"priority_screen.csv").open(encoding="utf8", newline="") as f:
             rows = list(csv.DictReader(f))

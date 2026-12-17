@@ -56,13 +56,13 @@ There is a common step $0\le\omega\le1/2$ for calibrated paths. Under an optimal
 In particular if $\omega=m/n$ in lowest terms and $nf$ is an integer, the signs are periodic with a single cyclic word of length $n$ almost surely.
 \end{lemma}
 \begin{proof}
-The maximum and minimum of $G^j(x)-x$ differ by at most one by monotonicity and unit equivariance. They are subadditive and superadditive, respectively, in $j$. After division by $j$ they have a common limit, denoted $-\omega$. Since $G(z_{i+1})=z_i$ in lifted coordinates, all compatible forward paths have mean advance $\omega$. At any half-integer $l/2$ both forward lifts take the value $l/2+\varphi/\pi$. Thus the half-unit interval index can increase by at most one per step and cannot decrease.
+The maximum and minimum of $G^j(x)-x$ differ by at most one by monotonicity and unit equivariance. They are subadditive and superadditive, respectively, in $j$. After division by $j$ they have a common limit, denoted $-\omega$. On the maximizing relation $G(z_{i+1})=z_i$ in lifted coordinates. By the uniform displacement bounds, all forward paths following the maximizing relation have mean advance $\omega$. At any half-integer $l/2$ both forward lifts take the value $l/2+\varphi/\pi$. Thus the half-unit interval index can increase by at most one per step and cannot decrease. Compatibility alone does not suffice. The constant plus path acts by $P/2$, conjugate to a rotation of angle $\arccos(3/4)$ since its trace is $3/2$ and $\det[z,Pz]>0$ for nonzero $z$. Its projective turn is about $0.23005$, outside the interval derived below.
 
-Suppose $\omega=m/n$. The lift $G^n+m$ has a fixed point, since otherwise its displacement has a strict uniform sign. On any complementary interval of the fixed set, iterates move monotonically to an endpoint. Recurrence confines every stationary law to the fixed set. On it $G$ permutes orbits of exact period $n$ and forward steps advance $m$ slots in cyclic order. The sign at a periodic tie is determined by the next orbit point, since the inverse on this set is a permutation and the branch images at the tie differ.
+Suppose $\omega=m/n$. The lift $G^n+m$ has a fixed point, since otherwise its displacement has a strict uniform sign. On any complementary interval of the fixed set, iterates move monotonically to an endpoint. Recurrence confines the directional marginal of any stationary law on this relation to the fixed set. On it $G$ permutes orbits of exact period $n$ and forward steps advance $m$ slots in cyclic order. The sign at a periodic tie is determined by the next orbit point, since the inverse on this set is a permutation and the branch images at the tie differ.
 
 Two distinct periodic orbits interlace. On their finite union the inverse preserves cyclic order bijectively and permutes transitively the gaps between consecutive points of the first orbit. Each gap therefore contains one point of the second. The plus labels form a contiguous cyclic interval on this union, even when the end slots are ties. Hence possible plus counts differ by at most one. On an orbit each starting position is equally likely. The mean count $nf$ fixes the weights on the two counts $\fl{nf},\fl{nf}+1$ and gives just one count if integral. This is exactly the uniform-phase law of \eqref{uniform}, by translating a grid of $n$ equally spaced points through an interval of length $f$.
 
-For irrational $\omega$ the stationary directional marginal $\nu$ is invariant for $G$ and nonatomic. An atom would force a periodic orbit by recurrence. Its cumulative distribution defines a continuous nondecreasing degree-one lift $H$. For $x<y<x+1$ the inverse image of the oriented interval from $Gx$ to $Gy$ differs from $[x,y]$ only by endpoint fibers of zero mass, interpreting a full turn by its lift. Each such fiber has zero mass by invariance and absence of atoms. Consequently $H(Gx)-H(x)$ is constant, and iteration gives the constant $-\omega$. The coordinate $H$ sends $\nu$ to uniform measure. The plus arc has mass $f$ and becomes an interval of length $f$, up to endpoints of zero probability. Translate its beginning to zero to obtain \eqref{uniform}.
+For irrational $\omega$ the directional marginal $\nu$ of a stationary law on this relation is invariant for $G$ and nonatomic. An atom would force a periodic orbit by recurrence. Its cumulative distribution defines a continuous nondecreasing degree-one lift $H$. For $x<y<x+1$ the inverse image of the oriented interval from $Gx$ to $Gy$ differs from $[x,y]$ only by endpoint fibers of zero mass, interpreting a full turn by its lift. Each such fiber has zero mass by invariance and absence of atoms. Consequently $H(Gx)-H(x)$ is constant, and iteration gives the constant $-\omega$. The coordinate $H$ sends $\nu$ to uniform measure. The plus arc has mass $f$ and becomes an interval of length $f$, up to endpoints of zero probability. Translate its beginning to zero to obtain \eqref{uniform}.
 \end{proof}
 
 \subsection{Locating the step using short factors}
@@ -78,23 +78,23 @@ For any sign word $w$ with $\Nor{\widehat V_w}_{\widehat N}\le1-d_w$, $d_w>0$, i
 \begin{certificate}\label{turnloc}
 The rotation step satisfies
 \[
- 0.242141429401026111751\ \le\omega\le\
+ 0.242141429401026111751 \le\omega\le
  0.242141429401047957055 .
 \]
 \end{certificate}
 \begin{proof}
-Table~\ref{losses} gives the five words, a choice of integer lifts $b_i$ and conservative displayed losses. To compute an operator norm, evaluate all edge functionals normalized to one on their edge, on all mapped vertices. Use the common upper scalar for the full word. The implementation uses the full rational bounds.
+Table~\ref{losses} gives the five words, a choice of integer lifts $b_i$ and conservative displayed losses. To compute an operator norm, evaluate all edge functionals normalized to one on their edge, on all mapped vertices. Use the common upper scalar for the full word. The table rounds losses down to 18 decimal places. The verifier uses the full rational bounds. The 18-place losses also suffice for the displayed turn interval, as checked separately in Section~\ref{replay}.
 \begin{table}[ht]
 \centering
 \caption{Five factors for the outer bound on the turn. Each digit in the middle column is one lift. Only a single phase component per word is needed.}\label{losses}
 \begin{tabular}{@{}llr@{}}
 \toprule
 Factor & Lifts & Lower bound for $d_w$\\\midrule
-\texttt{-+-}&\texttt{011}&0.31436016\\
-\texttt{+-++-}&\texttt{00111}&0.06889757\\
-\texttt{++++}&\texttt{0000}&0.13669693\\
-\texttt{+++--+++}&\texttt{00000111}&0.02248000\\
-\texttt{-++--++-}&\texttt{01111222}&0.00018279\\
+\texttt{-+-}&\texttt{011}&0.314360167806087246\\
+\texttt{+-++-}&\texttt{00111}&0.068897578070069021\\
+\texttt{++++}&\texttt{0000}&0.136696932980398389\\
+\texttt{+++--+++}&\texttt{00000111}&0.022480007885557173\\
+\texttt{-++--++-}&\texttt{01111222}&0.000182792140829224\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -153,4 +153,4 @@ For an irrational turn every finite factor of the half-open coding has positive 
 \begin{equation}\label{floor}
  \mathbf 1_{\{s_i=+1\}}=\fl{z_i}-\fl{z_{i-7}}-1 .
 \end{equation}
-Summing leaves two end sums of at most seven fractional parts, so the number of pluses differs from $nf$ by at most seven. Equations \eqref{reduce} and \eqref{attain} give $x_j=nh\tau+O(1)$ and $t=\tau$. Every coded orbit has irrational sign mean and hence is aperiodic. Lemma~\ref{codelemma} and the empirical-limit argument after Lemma~\ref{norm} exclude finite menus of long periodic runs. This proves the qualitative claims.
+Summing leaves two end sums of at most seven fractional parts, so the number of pluses differs from $nf$ by at most seven. Equations \eqref{reduce} and \eqref{attain} give $x_j=nh\tau+O(1)$ and $t=\tau$. Every coded orbit has irrational sign mean and hence is aperiodic. Lemma~\ref{codelemma} and the calibrated lift after Lemma~\ref{norm} exclude finite menus of long periodic runs. This proves the qualitative claims.

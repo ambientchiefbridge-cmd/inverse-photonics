@@ -20,7 +20,12 @@ V0 = 3786778627770967925817618091994799 * 10**14
 # Coarse outward brackets for the unknown supporting scalars, checked below.
 UL, UH = (46503224280 * 10**37, 46503224282 * 10**37)
 VL, VH = (37867786277 * 10**37, 37867786279 * 10**37)
-EPS = F(1, 10**19)
+DEPTH = 28
+ANCHOR = A+B
+PATTERNS = ("-+-", "---", "++++", "+-++-", "-++-+", "--+++--", "+++--+++", "-++--++-",
+            *("--"+Q*i+"+++--" for i in range(1, 5)), "+-"+Q*6+"+")
+MIXED = ("+++--++-", "-++--+++")
+EPS = F(1, 10**19)  # only the original rounded control uses this tolerance
 
 
 def check(test, msg):
@@ -129,18 +134,24 @@ def construct(seed, matrices, limit):
 
 
 def invariant(vertices, u, v):
+    """Return exact minimum relative slack, by generator, over every facet."""
     facets = list(edges(vertices))
+    slacks = []
     for a, b, c, d in maps(u, v):
-        for x, y in vertices:
-            X, Y = a*x+b*y, c*x+d*y
-            for i, j, r in facets:
-                check(i*X+j*Y < S*r, "upper certificate fails")
+        images = [(a*x+b*y, c*x+d*y) for x, y in vertices]
+        worst = max(F(max(i*x+j*y for x, y in images), S*r) for i, j, r in facets)
+        check(worst < 1, "upper certificate fails")
+        slacks.append(1-worst)
+    return slacks
 
 
-def rates():
+def rates(witness=None):
     # Slightly larger scalars to propose the polygon only.
     vertices = construct((S, 0), maps(U0+1000, V0+1000), 400)
-    invariant(vertices, U0, V0)
+    slack = invariant(vertices, U0, V0)
+    if witness is not None:
+        witness.update(scale=S, proposals=[U0,V0], rectangle=[[UL,UH],[VL,VH]],
+                       polygon=vertices, relative_slack=list(map(str, slack)))
     p, P = log2(F(2*U0, S))
     q, R = log2(F(2*V0, S))
     check(p > R and P < 0, "wrong separating slope")
@@ -163,9 +174,86 @@ def rates():
     return t_lo, t_hi, m, M, len(vertices)
 
 
-def sandwiched():
-    # Normalize the unknown norm N by N(z)=1, z = rounded first column / a.
-    w = A+B+B+A+B+B+B
+def exact_hull(seed, depth, transpose=False):
+    """At level j every point is represented with denominator base**j."""
+    base = 10**11
+    check(S % base == 0 and UL % (S//base) == VL % (S//base) == 0, "scalar grid")
+    generators = maps(UL//(S//base), VL//(S//base))
+    if transpose:
+        generators = [(a,c,b,d) for a,b,c,d in generators]
+    vertices = [seed, (-seed[0], -seed[1])]
+    for _ in range(depth):
+        keep = [(base*x,base*y) for x,y in vertices]
+        images = [(a*x+b*y,c*x+d*y) for x,y in vertices for a,b,c,d in generators]
+        vertices = polygon(keep+images)
+    return vertices, base**depth
+
+
+def exclusion_bounds(anchor, depth, witness=None):
+    """Exact primal/dual bounds. No rounding, guessed error tolerance or float."""
+    check(anchor and depth > 0 and 2*S < 5*UL and 0 < VL <= VH and 0 < UL <= UH,
+          "invalid anchor or supporting rectangle")
+    a,b,c,d = prod(anchor)
+    check(a != 0, "zero anchor pivot")
+    g = F(UL,S)**anchor.count("+") * F(VL,S)**anchor.count("-")
+    # N((a,c))=1.  Subtracting (a,c)^T (g/a) (a,b) from g F leaves
+    # only the bottom-right entry g*det(F)/a. Its N-operator norm is <= eta.
+    residual = g*4**len(anchor)/a
+    check(g*d-g*b*c/a == residual, "anchor identity")
+    eta = 16*abs(residual)
+    primal, den = exact_hull((a,c),depth)
+    dual, dual_den = exact_hull((a,b),depth,transpose=True)
+    left, right = list(edges(primal)), list(edges(dual))
+    # The raw primal and dual points represent K after division by den
+    # and L after multiplication by |g/a| / dual_den (central symmetry).
+    common = (1+eta)*den*dual_den*abs(a)/g
+    ratios = {}
+    for w in (*PATTERNS, *MIXED):
+        i,j,k,l = prod(w)
+        # Polar vertices (x,y)/z of the integer dual, paired with every
+        # supporting functional (r,s)/t of the integer primal.
+        best = F(0)
+        for x,y,z in right:
+            X,Y = i*x+j*y,k*x+l*y
+            for r,s,t in left:
+                top = r*X+s*Y
+                if top*best.denominator > best.numerator*t*z:
+                    best = F(top,t*z)
+        factor = F(UH,S)**w.count("+") * F(VH,S)**w.count("-")
+        ratios[w] = best * common * factor
+    if witness is not None:
+        witness.update(anchor=anchor, depth=depth, eta=str(eta),
+                       primal=primal, primal_scale=str(F(1,den)),
+                       dual=dual, dual_scale=str(abs(g/a)/dual_den),
+                       ratios={w:str(t) for w,t in ratios.items()})
+    return ratios
+
+
+def avoiding(patterns):
+    """Only delete words containing one of the explicitly proved obstructions."""
+    live, counts = [""], []
+    for _ in range(27):
+        live = [w+s for w in live for s in "+-" if not any(p in w+s for p in patterns)]
+        counts.append(len(live))
+    return sorted(live), counts
+
+
+def certify_exclusions(witness):
+    bounds = exclusion_bounds(ANCHOR, DEPTH, witness)
+    check(ANCHOR == A+B and (ANCHOR.count("+"),ANCHOR.count("-")) == (43,19)
+          and F(witness["eta"]) < F(13,10**7), "anchor size or error")
+    check(len(set(PATTERNS)) == 13 and len(ANCHOR) == 62 and DEPTH == 28,
+          "unexpected exclusion inputs")
+    check([len(witness[k]) for k in ("primal","dual")] == [66,80], "wrong hull sizes")
+    check(max(bounds[w] for w in PATTERNS) < F(999819,10**6), "unproved exclusion")
+    check(all(bounds[w] >= 1 for w in MIXED), "mixed endpoint control changed")
+    live, counts = avoiding(PATTERNS)
+    check(len(live) == 34 and len({w[:-1] for w in live}) == 33, "wrong graph size")
+    return live, counts
+
+
+# Retained 1.0 calculation for regression comparisons. Not used by audit().
+def rounded_anchor(w, depth=60):
     a, b, c, d = prod(w)
     weight = F(UL, S)**w.count("+") * F(VL, S)**w.count("-")
     z = S, c*S//a
@@ -174,8 +262,13 @@ def sandwiched():
     delta = max(abs(weight*e-F(i*j, S*S)) for e, (i, j) in zip(
         (a, b, c, d), [(x, y) for x in z for y in ell]))
     # Eccentricity <= 16. N and N* of any coordinate rounding error <= 64/S.
+    return z, ell, 32*delta+F(depth*64, S)
+
+
+def sandwiched():
     depth = 60
-    check(32*delta+F(depth*64, S) < EPS, "insufficient anchor accuracy")
+    z, ell, charge = rounded_anchor(A+B+B+A+B+B+B,depth)
+    check(charge < EPS, "insufficient anchor accuracy")
     ms = maps(UL, VL)
     primal = construct(z, ms, depth)
     dual = construct(ell, [(a, c, b, d) for a, b, c, d in ms], depth)
@@ -298,10 +391,12 @@ def interval(lo, hi):
 
 
 def audit():
-    t, T, mu, MU, size = rates()
+    upper, lower = {}, {}
+    t, T, mu, MU, size = rates(upper)
+    check(size == 650 and F(38,100) < t < T < F(40,100)
+          and F(29635,100000) < mu <= MU < F(29637,100000), "printed rate or slope bounds")
     check(T-t < F(3, 10**34), "wide rate enclosure")
-    primal, dual = sandwiched()
-    live, removed, counts = windows(primal, dual)
+    live, counts = certify_exclusions(lower)
     root = graph(live)
     reduced = blocks()
     p, P = [(29*z-11)/(2-4*z) for z in (t, T)]
@@ -309,7 +404,8 @@ def audit():
     lift(p, P)
     return dict(rate=interval(t, T), slope=interval(mu, MU),
                 fraction_B_by_blocks=interval(p, P), turn=interval((3+t)/14, (3+T)/14),
-                vertices=[size, len(primal), len(dual)], excluded=removed,
+                vertices=[size, len(lower["primal"]), len(lower["dual"])], excluded=list(PATTERNS),
+                upper_witness=upper, exclusion_witness=lower,
                 surviving_counts=counts, windows=live, fork=root, blocks=[A, B],
                 conjugates=reduced)
 

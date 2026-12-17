@@ -5,7 +5,7 @@ import io
 import json
 from pathlib import Path
 
-import audit_two
+import review
 import identities
 import transition
 import circle_check
@@ -119,13 +119,16 @@ def main():
     parser.add_argument("--write",action="store_true",help="regenerate reference data")
     parser.add_argument("--proof-only",action="store_true",help="skip finite enumeration")
     args = parser.parse_args()
+    paper = review.compute("proofs" if args.proof_only else "both")
+    review.compare(paper)
+    print("Verified the manuscript displays, release files and selected paper calculations.")
     updated = transition.check()
     rows = list(transition.summary(updated))
     circle, turns = circle_check.check(updated)
     exceptions = singles.replay()
     print(f"Verified {len(exceptions['examples'])} exact single-period examples.")
-    independent = audit_two.audit()
-    print("Ratio 2 standalone proof verified, 13 exclusions and two return words.")
+    independent = paper["II"]
+    print("Ratio 2 standalone proof verified, 62-sign anchor, 13 exclusions and two return words.")
     data = {"audit_two.json":json.dumps(independent, indent=2)+"\n",
             "singles.json":json.dumps(exceptions, indent=2)+"\n",
             "circle.json":json.dumps(circle,indent=2)+"\n",

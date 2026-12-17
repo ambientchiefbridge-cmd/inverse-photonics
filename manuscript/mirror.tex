@@ -47,7 +47,7 @@
 \begin{center}
 {\fontsize{21}{24}\selectfont\bfseries\color{ink}Forced aperiodicity in a two-wavelength\\[2pt]dielectric mirror\par}
 \vspace{8pt}
-{\small\sffamily Anonymous manuscript for review}
+{\small\sffamily Anonymous review manuscript \enspace$\cdot$\enspace Version 1.1}
 \end{center}
 \begin{abstract}
 \noindent
@@ -127,7 +127,7 @@ For signs $w=s_0\ldots s_{n-1}$ let $d(w)=\sum s_i$ and $F_w=F_{s_{n-1}}\cdots F
 \begin{equation}\label{reduce}
  x_1=h|d(w)|+O(1),\qquad x_2=\log\Nor{F_w/2^n}_2+O(1).
 \end{equation}
-The errors are independent of $n$ and the word. We may orient each word globally so $d(w)\ge0$. For pure alternation all signs coincide, and $P/2$ has determinant one and trace $3/2$, hence bounded powers.
+The errors in \eqref{reduce} are uniformly bounded in $n$ and the word. Their values may vary with the word. For $H=2$, $L=1$ and unit physical ports, the one-cell words $H,L$ have $x_1=\log 2,0$ respectively, although both have $|d|=1$. We may orient each word globally so $d(w)\ge0$. For pure alternation all signs coincide, and $P/2$ has determinant one and trace $3/2$, hence bounded powers.
 
 \subsection{Stationary laws and supporting weights}\label{support}
 Consider shift-invariant probability laws on bi-infinite paths of signs and lines $z_i\in\proj$ with $z_{i+1}=F_{s_i}z_i$ projectively. For a unit representative $v_i$ of the incoming line let
@@ -175,7 +175,14 @@ Call a compatible path with equality at every step \emph{calibrated}. Such paths
 \begin{equation}\label{attain}
  x_2=h(n\beta-\mu d(w))+O(1).
 \end{equation}
-It suffices to construct signs with calibrated factors and $d(w)=n\tau+O(1)$. Conversely, every stationary empirical limit of an asymptotically optimal oriented family is supported on calibrated paths. A family formed from finitely many periodic words as in Theorem~\ref{thm} has symbolic limits supported on finitely many periodic orbits. Indeed the fraction of fixed windows meeting a join or an extra cell tends to zero. Doubling odd material periods and allowing both global orientations preserves finiteness.
+It suffices to construct signs with calibrated factors and $d(w)=n\tau+O(1)$.
+
+\paragraph{Lifting empirical sign laws.}
+Suppose oriented words of increasing length have normalized objective tending to $\tau$. Every limit of their empirical \emph{sign} laws admits a stationary lift supported on calibrated paths. Indeed, along a subsequence realizing that limit choose a maximizing right singular line of $F_w/2^n$ at the start of each word. Propagate the lines and extend the paths in both directions. Pass to a further weakly convergent subsequence of the empirical joint laws. The sign marginal is unchanged. By \eqref{reduce} the limiting sign and gain means are both at least $\tau$. Since $\mu>0$, \eqref{dual} forces both to equal $\tau$. Lemma~\ref{norm} gives calibration.
+
+The choice of input line matters. The same determinant-one product has reciprocal singular values. Starting on a minimizing right singular line reverses the total log gain and gives a limiting second mean at most $-\tau$. Such a lift cannot be calibrated.
+
+For a family from a fixed finite menu of periods as in Theorem~\ref{thm}, the fraction of fixed-length windows meeting a join or extra cell tends to zero. Doubling odd material periods and allowing both orientations still gives finitely many periodic sign orbits. Thus any limiting sign law is supported on those orbits. Once attainment is proved, a single calibrated lift of such a law suffices to test whether the menu can be optimal.
 
 \input{rotation}
 \input{blocks}

@@ -1,6 +1,6 @@
 # Which layer sequences optimize a two-wavelength mirror?
 
-**Review manuscript · 17 December 2026 · Computer-assisted result, priority unverified**
+**Review manuscript 1.1 · 17 December 2026 · Computer-assisted result, priority unverified**
 
 [Read the paper (PDF)](output/pdf/aperiodic-mirror.pdf) · [Source and review guide](manuscript/) · [Exact verifier](review.py) · [Saved calculations](results/review.json) · [Licensing](LICENSE-CONTENT.md)
 
@@ -8,13 +8,17 @@
 
 For an ideal binary mirror with **H/L = 2**, can a repeating stack give the best simultaneous attenuation at λ and 2λ? The two proofs in this paper find the same answer. A specific aperiodic sequence attains the limiting rate. Every fixed period falls strictly short, as does every fixed finite list of periodic motifs used in long runs with vanishing join density. Read cells from the substrate, each costing λ/4 in optical thickness.
 
+### Changes in version 1.1
+
+The proof now selects maximizing singular lines when lifting an optimal sign law and restricts the common turn to the maximizing relation. The second proof uses a 62-sign anchor and exact rational hulls. The rate interval and optimal coding are unchanged. Both replay commands now check the written inequalities and tables against recomputed results. The [review guide](manuscript/README.md) gives the controls and reproduction steps.
+
 Reproduce the two certificates and the finite comparison from the repository root with Python 3.11 or later, standard library only.
 
 ```sh
 python -B review.py --compare
 ```
 
-This checks the finite calculations. The proofs also use analytic arguments that require mathematical review. OpenAI Codex generated the arguments, programs and text under human direction. Both proofs share the optical reduction and some trial words. The manuscript has no independent human assessment, peer review or experimental validation.
+The command checks the selected source displays and release file hashes as well as the finite calculations. A separate [arithmetic check](referee_check.py) runs with `python -I -S referee_check.py`. The proofs also use analytic arguments that require mathematical review. OpenAI Codex generated the arguments, programs and text under human direction. Both proofs share the optical reduction and some trial words. The manuscript has no independent human assessment, peer review or experimental validation.
 
 **Finite check at ratio two.** With H = 2, L = 1 and incident index 1, the phase-zero prefix wins only at lengths 1, 2 and 4 of 16 for substrate 1 and only at length 1 for substrate 1.5. Both tests reuse the same 131,070 nonempty words. At length 16 the two best worst-band reflectances are 95.59% and 95.92%, with two and six tied words respectively. The coded prefix gives 93.94% and 91.05%. The [earlier controls](#where-the-claims-fail) below use other material indices.
 
@@ -36,7 +40,7 @@ A conventional alternating mirror can reflect nearly all the light at one design
 
 The [second proof](AUDIT_TWO.md) confirms that no periodic design attains the best limiting rate at H/L = 2. It uses two polygons to exclude 13 short sign patterns. Only 34 length-27 windows survive. Their overlaps force two signed blocks of length 29 and 33 on any optimal stationary path. The 33-sign block occurs with an irrational frequency of about 70.3100% **by block count**. An integer trace contradiction excludes every rational frequency. This recovers the earlier rotation formula without relying on the all-contrast classification. The rate is within 3 × 10⁻³⁴ of 0.389980011614368031238240801223023631.
 
-Run `python -I -S audit_two.py` with just that file to reproduce the finite checks. A first trial using a 95-letter anchor at tolerance 10⁻²⁵ failed the accuracy test. The certificate uses a 223-letter anchor and 10⁻¹⁹ tolerance. The same investigator developed the two arguments. The [priority review](PRIORITY_TWO.md) identifies an existing theorem covering the order of the reduced blocks. The forced aperiodicity of this specific optical optimum remains a candidate contribution, with no independent referee assessment.
+Run `python -I -S audit_two.py` with just that file to reproduce the finite checks. The 62-sign anchor certifies 9 of the 13 exclusions after 20 rounds and all of them after 28 rounds, without rounding. The earlier 95- and 223-sign anchors both failed the original 10⁻²⁵ tolerance. Only the 223-sign anchor passed at 10⁻¹⁹. It remains a regression control. The same investigator developed the two arguments. The [priority review](PRIORITY_TWO.md) identifies an existing theorem covering the order of the reduced blocks. The forced aperiodicity of this specific optical optimum remains a candidate contribution, with no independent referee assessment.
 
 ## The full intermediate regime
 
@@ -136,7 +140,7 @@ python verify.py
 
 Run `python discovery.py` to repeat the restricted long-period search. It selects the largest count of P blocks that clears the short-wavelength target for each Q count from 1 to 100, with one five-cell interruption. The search finds both high-contrast witnesses. Its null at 1.8175 has no proof value on its own.
 
-For a fast bound and witness check run `python verify.py --proof-only`. Full replay also enumerates the finite cases, checks rational power conservation, independently recomputes every tied winner by Fresnel recursion, and compares the regenerated outputs with the saved files. The opt-in `--write` mode regenerates the references. The verifier never bases a pass on a printed decimal.
+For a fast bound and witness check run `python verify.py --proof-only`. Full replay also enumerates the finite cases, checks rational power conservation, independently recomputes every tied winner by Fresnel recursion, and compares the regenerated outputs with the saved files. The opt-in `--write` mode regenerates the wider research records. It does not replace the paper record or its file manifest. The verifier never bases a pass on a printed decimal.
 
 [optics.py](optics.py) provides a rational evaluator. For example
 
