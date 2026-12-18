@@ -70,7 +70,15 @@ The log checks give $0.46503224280<u<0.46503224282$ and $0.37867786277<v<0.37867
 
 ## 3. A bounded norm without a rotation argument
 
-The maximum stationary mean log gain of $uP,vD$ is zero by construction. Their products are uniformly bounded. To see this, there is a fixed $c>0$ such that for any two Euclidean unit vectors $w,z$ one of $I,uP$ has $|w^TKz|\ge c$. Indeed $z,Pz$ span since their determinant is $z_1^2+z_1z_2+2z_2^2\ge1/2$, and compactness gives uniformity. Applying this to an input and an output singular vector permits joining any two products with a loss of at most a factor $c$ in the product of their norms. A word of norm greater than $1/c$ could therefore be joined repeatedly with at most one extra letter per copy, giving positive exponential growth. Empirical limits from maximizing input vectors would then contradict the stationary bound.
+The maximum stationary mean log gain of $uP,vD$ is zero. For any Euclidean unit vectors $z,w$, one can choose $K\in\{I,uP\}$ with $|w^T Kz|\ge c$ for a uniform $0<c\le1$. Indeed, $\det[z,Pz]=z_1^2+z_1z_2+2z_2^2\ge1/2$, so $z,uPz$ span the plane, and compactness gives the bound.
+
+Suppose a product $M$ of length $n\ge1$ has $S=\|M\|_2>1/c$. Fix unit singular vectors with $M^T y=Sw$. For each unit input $z$, choose $K$ as above. Then
+
+$$
+ \|MKz\|_2\ge |y^T MKz|=S|w^T Kz|\ge Sc.
+$$
+
+Normalize the output and choose $K$ afresh for the next copy of $M$. After $k$ copies the length lies between $kn$ and $k(n+1)$ and the accumulated log gain is at least $k\log(Sc)$. A subsequential limit of the empirical laws is therefore stationary with mean log gain at least $\log(Sc)/(n+1)>0$, a contradiction. Thus every product has norm at most $1/c$.
 
 Define $N(w)$ as the supremum of the Euclidean output lengths under all these products, including identity. This finite norm makes both letters nonexpanding. At a stationary optimum every step preserves $N$ on its transported line almost surely. Indeed the log norm change differs from Euclidean log gain by a bounded coboundary, has mean zero and is everywhere nonpositive. Call such paths calibrated. They exist, and every subword on them has weighted operator norm one. The set of calibrated bi-infinite paths is closed.
 

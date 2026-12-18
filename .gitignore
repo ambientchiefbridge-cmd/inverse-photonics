@@ -14,3 +14,4 @@ tmp/
 *.npy
 *.chk
 .DS_Store
+/output/referee-v1.0.0/

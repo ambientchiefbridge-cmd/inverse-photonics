@@ -1,5 +1,5 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[letterpaper,left=1.16in,right=1.16in,top=1.04in,bottom=1in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage[letterpaper,left=1.16in,right=1.16in,top=1.04in,bottom=0.93in,headheight=15pt,headsep=17pt]{geometry}
 \usepackage{amsmath,amsthm,amssymb,booktabs,graphicx,xcolor}
 \usepackage{newtxtext,newtxmath}
 \usepackage{fancyhdr}
@@ -162,7 +162,13 @@ A fixed change of coordinates adds a bounded difference of endpoint potentials t
 Products of $V_+,V_-$ are uniformly bounded. There is a norm $N$ in which both maps are nonexpanding. It may also be chosen so that $\max_s N(V_sz)=N(z)$ for every vector $z$. For either choice, every optimizing stationary path preserves the norm at each step almost surely.
 \end{lemma}
 \begin{proof}
-The maximum stationary log gain in the weighted system is zero. For Euclidean unit vectors $z,w$, one of $K=I,uP$ has $|w^TKz|\ge c>0$ uniformly. Indeed $\det[z,Pz]=z_1^2+z_1z_2+2z_2^2\ge1/2$, and compactness applies. Using an output and an input singular vector, any two products can therefore be joined by at most one letter with norm at least $c$ times the product of their norms. Repeatedly joining a word of norm $>1/c$ would give positive exponential growth and, by empirical limits, positive stationary gain. This proves boundedness.
+The maximum stationary mean log gain of $uP,vD$ is zero. For any Euclidean unit vectors $z,w$, one can choose $K\in\{I,uP\}$ with $|w^T Kz|\ge c$ for a uniform $0<c\le1$. Indeed, $\det[z,Pz]=z_1^2+z_1z_2+2z_2^2\ge1/2$, so $z,uPz$ span the plane, and compactness gives the bound.
+
+Suppose a product $M$ of length $n\ge1$ has $S=\|M\|_2>1/c$. Fix unit singular vectors with $M^T y=Sw$. For each unit input $z$, choose $K$ as above. Then
+\[
+ \|MKz\|_2\ge |y^T MKz|=S|w^T Kz|\ge Sc.
+\]
+Normalize the output and choose $K$ afresh for the next copy of $M$. After $k$ copies the length lies between $kn$ and $k(n+1)$ and the accumulated log gain is at least $k\log(Sc)$. A subsequential limit of the empirical laws is therefore stationary with mean log gain at least $\log(Sc)/(n+1)>0$, a contradiction. Thus every product has norm at most $1/c$.
 
 The supremum of output lengths over all products including identity is a nonexpanding norm. For the equality property take instead
 \[
